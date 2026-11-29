@@ -49,7 +49,7 @@ $(eval $(call BREW_PACKAGE_TARGET,easy-move-plus-resize,/Applications/Easy\ Move
 $(eval $(call BREW_PACKAGE_TARGET,rectangle,/Applications/Rectangle.app))
 $(eval $(call BREW_PACKAGE_TARGET,stats,/Applications/Stats.app))
 $(eval $(call BREW_PACKAGE_TARGET,caffeine,/Applications/Caffeine.app))
-$(eval $(call BREW_PACKAGE_TARGET,thaw,/Applications/Thaw.app))
+$(eval $(call BREW_PACKAGE_TARGET,thaw@beta,/Applications/Thaw.app))
 # term
 $(eval $(call BREW_PACKAGE_TARGET,ripgrep,/opt/homebrew/bin/rg))
 $(eval $(call BREW_PACKAGE_TARGET,fd))
