@@ -77,4 +77,7 @@
     "launchpad": false
   },
   "gitlens.mode.active": "review",
+  "files.associations": {
+    "*.json": "jsonc"
+  },
 }
