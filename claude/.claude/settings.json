@@ -11,6 +11,7 @@
     "defaultMode": "auto"
   },
   "model": "opus[1m]",
+  "outputStyle": "Visual",
   "hooks": {
     "Notification": [
       {
