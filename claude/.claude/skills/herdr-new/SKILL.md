@@ -1,16 +1,17 @@
 ---
 name: herdr-new
 description: Start a fresh Claude Code session (no history) in a new Herdr worktree space (a new branch, set up by the project's projects.json setup), with a new narrowly scoped prompt as its first message. Use when the user asks to start, spawn, or hand off a task to a new session in Herdr without forking this one; also for "/herdr-new -- prompt".
-argument-hint: "[-b branch] [-B base-ref] [-n name] [-m model] [--effort level] [--background] [-- prompt...]"
+argument-hint: "[-b branch] [-B base-ref] [--no-fetch] [-n name] [-m model] [--effort level] [--background] [-- prompt...]"
 ---
 
 # Start a fresh session in a new Herdr worktree
 
-Runs `~/.claude/skills/herdr-fork/fork.sh` with `--fresh`. The new session sees
-only the prompt, never this conversation. It opens in a new worktree of this
-session's repo, on a new branch from origin's default branch (or `-B <base-ref>`),
-as a new space made by Herdr's worktree dialog, so the project's setup runs
-before Claude starts.
+Runs herdr-app's `~/.config/herdr-app/mods/worktree-request/worktree.sh` with
+`--fresh`. The new session sees only the prompt, never this conversation. It
+opens in a new worktree of this session's repo, on a new branch from origin's
+default branch (or `-B <base-ref>`), fetched first unless `--no-fetch`, as a
+new space made by Herdr's worktree dialog, so the project's setup runs before
+Claude starts.
 
 1. **Prompt.** Use the prompt from the arguments verbatim. If the user asked
    you to write it, make it self-contained: the goal, the files and docs
@@ -24,7 +25,7 @@ before Claude starts.
    argument, so `--fresh` goes in stdin.
 
    ```bash
-   ~/.claude/skills/herdr-fork/fork.sh --args-stdin 2>&1 <<'HERDR_NEW_ARGS_EOF'
+   ~/.config/herdr-app/mods/worktree-request/worktree.sh --args-stdin 2>&1 <<'HERDR_NEW_ARGS_EOF'
    --fresh -n <name> [other options] -- <prompt>
    HERDR_NEW_ARGS_EOF
    ```

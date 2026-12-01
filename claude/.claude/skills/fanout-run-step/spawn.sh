@@ -45,6 +45,7 @@ done
 
 # Which app this runs in: a Herdr terminal carries the herdr.space label, a Supacode one
 # has SUPACODE_REPO_ID.
+HERDR_WORKTREE="$HOME/.config/herdr-app/mods/worktree-request/worktree.sh"
 APP="" HERDR_SPACE=""
 if [ -n "${HC_TERMINAL_ID:-}" ] && command -v hc >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
   HERDR_SPACE=$(hc get "$HC_TERMINAL_ID" --json 2>/dev/null | jq -r '.labels["herdr.space"] // empty' 2>/dev/null || true)
@@ -56,6 +57,7 @@ if [ "$DRY" -eq 0 ]; then
   case "$APP" in
     herdr)
       command -v herdr-app >/dev/null 2>&1 || { echo "error: herdr-app not found on PATH" >&2; exit 1; }
+      [ -x "$HERDR_WORKTREE" ] || { echo "error: $HERDR_WORKTREE not found" >&2; exit 1; }
       ;;
     supacode)
       command -v supacode >/dev/null 2>&1 || {
@@ -108,69 +110,24 @@ branch_of() {
   [ -n "$b" ] || b="${STEM}_step$(step_of "$1")$(part_of "$1" | sed 's/^./_part&/')"
   echo "$b"
 }
-# The checkout of a branch, if one exists.
-worktree_of() {
-  git worktree list --porcelain | awk -v ref="branch refs/heads/$1" '
-    /^worktree / { path = substr($0, 10) }
-    $0 == ref { print path; exit }'
-}
 
-# Herdr: opens its worktree dialog with props through the worktree-request mod, then waits
-# for the checkout. The dialog has no base ref, so the branch is made at the base first and
-# the dialog checks it out. Returns once the checkout is complete, so the next unit's dialog
-# doesn't open (and load slowly) while this one's checkout runs. Prints the checkout's path,
-# or why it failed.
+# Herdr: herdr-app's worktree.sh makes the branch at the base, has Herdr's worktree dialog make
+# the checkout (so the project's setup runs) and waits for it, deleting the branch when nothing
+# came of it, so a rerun retries the unit. Returns once the checkout is complete, so the next
+# unit's dialog doesn't open (and load slowly) while this one's checkout runs. Prints the
+# checkout's path, or why it failed.
 herdr_spawn() {
-  local branch="$1" prompt_file="$2"; shift 2
-  local request="$HOME/.cache/herdr/worktree-request.json" argv path="" closed=0
-  git branch "$branch" "$BASE_SHA" >/dev/null || { echo "couldn't make the branch"; return 1; }
-  argv=$(printf '%s\0' "$@" -- "$(cat "$prompt_file")" | jq -Rs 'split("\u0000")[:-1]')
-  mkdir -p "$(dirname "$request")"
-  jq -n --arg space "$HERDR_SPACE" --arg folder "$REPO_ROOT" --arg branch "$branch" --argjson argv "$argv" \
-    '{created: (now * 1000 | floor), space: $space, folder: $folder, branch: $branch, argv: $argv}' > "$request"
-  herdr-app do mod.open --name worktree-request >/dev/null || { echo "herdr-app couldn't open worktree-request"; return 1; }
-  # The dialog queues the creation and closes; the queued job registers the checkout within
-  # seconds. A dialog closed for 15s with no checkout was dismissed before it queued anything.
-  while [ -z "$path" ]; do
-    path=$(worktree_of "$branch")
-    [ -z "$path" ] || break
-    if dialog_open; then closed=0; else closed=$((closed + 1)); fi
-    [ "$closed" -lt 15 ] || { unmake "$branch"; echo "the worktree dialog closed without creating it; see Herdr's toasts"; return 1; }
-    sleep 1
-  done
-  # git worktree add can take a while on a big repo (the job gives it 600s).
-  for _ in $(seq 600); do
-    initializing "$branch" || break
-    sleep 1
-  done
-  initializing "$branch" && { echo "git worktree add still running after 600s in $path"; return 1; }
-  [ -n "$(worktree_of "$branch")" ] || { unmake "$branch"; echo "git worktree add failed; see Herdr's toasts"; return 1; }
-  echo "$path"
-}
-
-# Deletes a branch this script made when no checkout came of it, so a rerun retries the unit
-# instead of skipping it as existing. Kept if it moved off the base.
-unmake() {
-  [ "$(git rev-parse -q --verify "refs/heads/$1")" = "$BASE_SHA" ] || return 0
-  [ -z "$(worktree_of "$1")" ] && git branch -D "$1" >/dev/null 2>&1 || true
-}
-
-# Whether Herdr's worktree dialog (or worktree-request, which opens it) is up. When status
-# can't be read, assume it is, so only a dialog seen closed counts.
-dialog_open() {
-  local status
-  status=$(herdr-app status 2>/dev/null) || return 0
-  printf '%s' "$status" | jq -e 'any(.overlays[]?; . == "worktree-request" or . == "my-worktree")' >/dev/null
-}
-
-# Whether a branch's `git worktree add` is still running: git locks the checkout with the
-# reason "initializing" until it's done.
-initializing() {
-  git worktree list --porcelain | awk -v ref="branch refs/heads/$1" '
-    /^worktree / { hit = 0 }
-    $0 == ref { hit = 1 }
-    hit && $0 == "locked initializing" { found = 1 }
-    END { exit !found }'
+  local branch="$1" prompt_file="$2" out
+  # The base is already a commit, fetched by whoever ran this: no fetch per unit.
+  local opts=(--no-fetch -C "$REPO_ROOT" -b "$branch" -B "$BASE_SHA" -n "$branch")
+  [ "$FORK" -eq 1 ] || opts+=(--fresh)
+  [ -z "$MODEL" ] || opts+=(-m "$MODEL")
+  [ -z "$EFFORT" ] || opts+=(--effort "$EFFORT")
+  if ! out=$("$HERDR_WORKTREE" "${opts[@]}" -- "$(cat "$prompt_file")" 2>&1); then
+    printf '%s\n' "$out" | tail -n 1
+    return 1
+  fi
+  printf '%s\n' "$out" | sed -n 's/^worktree: *//p'
 }
 
 PLAN_REL=$(rel "$PLAN_ABS")
@@ -253,12 +210,7 @@ for SC in "${SIDECARS[@]}"; do
   fi
 
   if [ "$APP" = herdr ]; then
-    ARGV=(claude)
-    [ "$FORK" -eq 0 ] || ARGV+=(--resume "$SID" --fork-session)
-    [ -z "$MODEL" ] || ARGV+=(--model "$MODEL")
-    [ -z "$EFFORT" ] || ARGV+=(--effort "$EFFORT")
-    ARGV+=(-n "$BRANCH")
-    if ! WT_PATH=$(herdr_spawn "$BRANCH" "$PROMPT_FILE" "${ARGV[@]}"); then
+    if ! WT_PATH=$(herdr_spawn "$BRANCH" "$PROMPT_FILE"); then
       printf '%-6s %-6s %-40s %-12s %s\n' "$S" "${P:--}" "$BRANCH" "FAILED" "$WT_PATH"
       FAILED=1; continue
     fi

@@ -16,9 +16,10 @@ It works in the app it runs in, shown as `app:` in its output:
 - **Herdr** (the terminal has a `herdr.space` label): a worktree space per unit,
   listed under the repo's space in the sidebar (when the main checkout has one),
   made by Herdr's worktree dialog (`my-worktree`, opened through the
-  `worktree-request` mod) so the project's `projects.json` setup runs. The
-  script makes the branch at the base ref first, because the dialog has no
-  base option. `--background` has no effect there: each new space is shown.
+  `worktree-request` mod) so the project's `projects.json` setup runs. Each
+  unit goes through herdr-app's `mods/worktree-request/worktree.sh`, which
+  makes the branch at the base ref and has the dialog check it out.
+  `--background` has no effect there: each new space is shown.
   Units go one at a time: the next dialog opens once the previous checkout is
   complete. A unit whose dialog closed without creating anything fails within
   ~15s and its branch is deleted, so rerunning with `--only` retries it.
