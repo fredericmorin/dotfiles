@@ -1,6 +1,6 @@
 #!/bin/sh
 # Claude Code status line — renders the ccstatusline layout:
-#   <session-id> | <model> <effort> | <context slider> <cache ttl> | <tokens> <cost> | <branch> <changes>
+#   <session-id> | <model> <effort> | <context slider> <cache ttl> | <tokens> <cost> | <branch> <changes> <cwd>
 # To use add this to your ~/.claude/settings.json
 #   "statusLine" : {
 #     "command" : "sh \/Users\/fred\/flare\/config\/.claude\/statusline-command.sh",
@@ -124,7 +124,7 @@ limit_widget() {  # label, pct, eta -> sets $widget
   [ "$2" -lt 0 ] && return
   if [ "$2" -ge 80 ]; then c="$red"
   elif [ "$2" -ge 50 ]; then c="$yellow"
-  else c="$green"; fi
+  else c="$gray"; fi
   widget="${c}$1:$2%${reset}${3:+ ${gray}$3${reset}}"
 }
 
@@ -189,14 +189,14 @@ else
 fi
 out="${out}${sep}${cyan}${model}${reset}"
 [ -n "$effort" ] && out="${out} ${effort}"
-out="${out}${sep}${gray}${bar} ${used}%${reset}"
+out="${out}${sep}${gray}${used}%🧠${reset}"
 if [ -n "$cache_left" ]; then
   if [ "$cache_left" -eq 0 ]; then cc="$red"
   elif [ "$cache_left" -lt 60 ]; then cc="$yellow"
   else cc="$green"; fi
-  out="${out} ${cc}$((cache_left / 60)):$(( cache_left % 60 / 10 ))$(( cache_left % 10 ))${reset}"
+  out="${out}${cc}$((cache_left / 60)):$(( cache_left % 60 / 10 ))$(( cache_left % 10 ))${reset}"
 fi
-out="${out}${sep}${brightGreen}${tokens:+${tokens} }\$${cost}${reset}"
+out="${out}${sep}${gray}${tokens:+${tokens} }\$${cost}${reset}"
 limit_widget 5h "$h5_pct" "$h5_eta"
 [ -n "$widget" ] && out="${out}${sep}${widget}"
 limit_widget 7d "$d7_pct" "$d7_eta"
@@ -206,8 +206,9 @@ if [ -n "$branch" ]; then
     "$HOME"*) short_cwd="~${cwd#"$HOME"}" ;;
     *) short_cwd="$cwd" ;;
   esac
-  out="${out}${sep}${gray}${short_cwd}${reset}${magenta}@${branch}${reset}"
+  out="${out}${sep}${magenta}@${branch}${reset}"
   [ -n "$changes" ] && out="${out} ${yellow}${changes}${reset}"
+  out="${out} ${gray}${short_cwd}${reset}"
 fi
 
 printf '%s\n' "$out"
