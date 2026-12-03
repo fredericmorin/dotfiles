@@ -114,6 +114,7 @@ blue="${esc}[34m"          # sandbox state: unsandboxed
 magenta="${esc}[35m"       # git-branch
 yellow="${esc}[33m"        # git-changes
 red="${esc}[31m"           # rate limit high
+orange="${esc}[38;5;208m"  # 256-color orange: context fill
 
 sep="${gray}|${reset}"
 
@@ -189,7 +190,11 @@ else
 fi
 out="${out}${sep}${cyan}${model}${reset}"
 [ -n "$effort" ] && out="${out} ${effort}"
-out="${out}${sep}${cyan}${used}%🧠${reset}"
+if [ "$used" -gt 65 ]; then uc="$red"
+elif [ "$used" -gt 50 ]; then uc="$orange"
+elif [ "$used" -gt 35 ]; then uc="$yellow"
+else uc="$cyan"; fi
+out="${out}${sep}${uc}${used}%🧠${reset}"
 if [ -n "$cache_left" ]; then
   if [ "$cache_left" -eq 0 ]; then cc="$red"
   elif [ "$cache_left" -lt 60 ]; then cc="$yellow"
