@@ -189,7 +189,7 @@ else
 fi
 out="${out}${sep}${cyan}${model}${reset}"
 [ -n "$effort" ] && out="${out} ${effort}"
-out="${out}${sep}${gray}${used}%🧠${reset}"
+out="${out}${sep}${cyan}${used}%🧠${reset}"
 if [ -n "$cache_left" ]; then
   if [ "$cache_left" -eq 0 ]; then cc="$red"
   elif [ "$cache_left" -lt 60 ]; then cc="$yellow"
