@@ -1,5 +1,6 @@
 {
   "cleanupPeriodDays": 90,
+  "syncClaudeAiSkills": false,
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.anthropic.com",
     "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "0",
@@ -11,7 +12,19 @@
     "defaultMode": "auto"
   },
   "model": "opus[1m]",
-  "outputStyle": "Visual",
+  "skillOverrides": {
+    "claude-in-chrome": "off",
+    "claude-api": "off",
+    "ship-local": "off",
+    "keybindings-help": "off",
+    "dataviz": "off",
+    "artifact-design": "off",
+    "artifact-diagramming": "off",
+    "artifact-capabilities": "off",
+    "simplify": "off",
+    "steward": "off",
+    "run": "off"
+  },
   "hooks": {
     "Notification": [
       {
@@ -136,6 +149,7 @@
     "command": "sh ~/.claude/statusline-command.sh",
     "refreshInterval": 5
   },
+  "outputStyle": "Visual",
   "effortLevel": "medium",
   "modelSettings": {
     "claude-fable-5": {
@@ -167,12 +181,5 @@
   "autoContinueAtUsageLimit": false,
   "showTurnDuration": true,
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true,
-  "syncClaudeAiSkills": false,
-  "skillOverrides": {
-    "claude-in-chrome": "off",
-    "claude-api": "off",
-    "ship-local": "off",
-    "keybindings-help": "off"
-  }
+  "agentPushNotifEnabled": true
 }
