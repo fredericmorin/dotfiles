@@ -5,9 +5,8 @@ usage() {
   cat >&2 <<'USAGE'
 usage: spawn.sh <plan.md> [--step N] [--only 1,3] [-B <base-ref>] [--fork] [--background] [--model <m>] [--effort <level>] [--dry-run]
 
-Spawn one worktree + Claude session per sidecar prompt of one step of a fan-out plan, in the
-app this runs in: Supacode (a worktree and tab per unit) or Herdr (a worktree space per unit,
-made by its worktree dialog so the project's setup runs).
+Spawn one worktree + Claude session per sidecar prompt of one step of a fan-out plan, as a
+Herdr worktree space per unit, made by its worktree dialog so the project's setup runs.
   plan.md       the plan file; sidecars are <plan-stem>_step<N>.md (single unit)
                 or <plan-stem>_step<N>_part<M>.md (one part of a parallel group) next to it
   --step        step number to spawn (default: the lowest step with a sidecar whose branch
@@ -16,16 +15,16 @@ made by its worktree dialog so the project's setup runs).
   -B, --base    base ref for the worktrees (default: current HEAD; for step > 1 pass the
                 ref that already contains the previous step, e.g. origin/master)
   --fork        fork the current Claude session into each worktree instead of a fresh one
-  --background  create worktrees/tabs without stealing focus (Supacode only; Herdr shows
-                each new worktree space)
-  --model       model for the spawned sessions (passed as claude --model, e.g. opus)
+  --background  keep the shown space: each new worktree space opens without being shown
+                (default: each is shown in turn, so the last one ends up on screen)
+  --model      model for the spawned sessions (passed as claude --model, e.g. opus)
   --effort      effort level for the spawned sessions (passed as claude --effort, e.g. medium)
   --dry-run     print what would be spawned and exit
 USAGE
   exit 2
 }
 
-PLAN="" STEP="" ONLY="" BASE="" FORK=0 DRY=0 BG=() MODEL="" EFFORT=""
+PLAN="" STEP="" ONLY="" BASE="" FORK=0 DRY=0 BG=0 MODEL="" EFFORT=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --step) STEP="$2"; shift 2 ;;
@@ -34,7 +33,7 @@ while [ $# -gt 0 ]; do
     --only) ONLY="$2"; shift 2 ;;
     -B|--base) BASE="$2"; shift 2 ;;
     --fork) FORK=1; shift ;;
-    --background) BG=(--background); shift ;;
+    --background) BG=1; shift ;;
     --dry-run) DRY=1; shift ;;
     -h|--help) usage ;;
     -*) usage ;;
@@ -43,44 +42,23 @@ while [ $# -gt 0 ]; do
 done
 [ -n "$PLAN" ] && [ -f "$PLAN" ] || usage
 
-# Which app this runs in: a Herdr terminal carries the herdr.space label, a Supacode one
-# has SUPACODE_REPO_ID.
+# A Herdr terminal carries the herdr.space label.
 HERDR_WORKTREE="$HOME/.config/herdr-app/mods/worktree-request/worktree.sh"
-APP="" HERDR_SPACE=""
+HERDR_SPACE=""
 if [ -n "${HC_TERMINAL_ID:-}" ] && command -v hc >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
   HERDR_SPACE=$(hc get "$HC_TERMINAL_ID" --json 2>/dev/null | jq -r '.labels["herdr.space"] // empty' 2>/dev/null || true)
-  [ -z "$HERDR_SPACE" ] || APP=herdr
 fi
-[ -n "$APP" ] || [ -z "${SUPACODE_REPO_ID:-}" ] || APP=supacode
 
 if [ "$DRY" -eq 0 ]; then
-  case "$APP" in
-    herdr)
-      command -v herdr-app >/dev/null 2>&1 || { echo "error: herdr-app not found on PATH" >&2; exit 1; }
-      [ -x "$HERDR_WORKTREE" ] || { echo "error: $HERDR_WORKTREE not found" >&2; exit 1; }
-      ;;
-    supacode)
-      command -v supacode >/dev/null 2>&1 || {
-        echo "error: supacode CLI not found; run this inside a Supacode terminal" >&2
-        exit 1
-      }
-      ;;
-    *)
-      echo "error: run this inside a Herdr or Supacode terminal (no herdr.space label, no SUPACODE_REPO_ID)" >&2
-      exit 1
-      ;;
-  esac
+  [ -n "$HERDR_SPACE" ] || { echo "error: run this inside a Herdr terminal (no herdr.space label)" >&2; exit 1; }
+  command -v herdr-app >/dev/null 2>&1 || { echo "error: herdr-app not found on PATH" >&2; exit 1; }
+  [ -x "$HERDR_WORKTREE" ] || { echo "error: $HERDR_WORKTREE not found" >&2; exit 1; }
 fi
 
-# The session's cwd is authoritative: SUPACODE_WORKTREE_ID is set when the tab
-# opens and goes stale once Supacode moves the session to another worktree.
-if ! git rev-parse --show-toplevel >/dev/null 2>&1; then
-  [ -n "${SUPACODE_WORKTREE_ID:-}" ] && cd "$(printf '%b' "${SUPACODE_WORKTREE_ID//%/\\x}")"
-  git rev-parse --show-toplevel >/dev/null 2>&1 || {
-    echo "error: not inside a git checkout" >&2
-    exit 1
-  }
-fi
+git rev-parse --show-toplevel >/dev/null 2>&1 || {
+  echo "error: not inside a git checkout" >&2
+  exit 1
+}
 
 PLAN_ABS=$(cd "$(dirname "$PLAN")" && pwd)/$(basename "$PLAN")
 PLAN_DIR=$(dirname "$PLAN_ABS")
@@ -101,7 +79,6 @@ fi
 
 rel() { case "$1" in "$REPO_ROOT"/*) echo "${1#"$REPO_ROOT"/}" ;; *) echo "" ;; esac; }
 committed() { [ -n "$1" ] && git cat-file -e "$BASE_SHA:$1" 2>/dev/null; }
-shq() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
 step_of() { basename "$1" .md | sed -n 's/.*_step\([0-9][0-9]*\)\(_part[0-9][0-9]*\)*$/\1/p'; }
 part_of() { basename "$1" .md | sed -n 's/.*_step[0-9][0-9]*_part\([0-9][0-9]*\)$/\1/p'; }
 branch_of() {
@@ -121,6 +98,7 @@ herdr_spawn() {
   # The base is already a commit, fetched by whoever ran this: no fetch per unit.
   local opts=(--no-fetch -C "$REPO_ROOT" -b "$branch" -B "$BASE_SHA" -n "$branch")
   [ "$FORK" -eq 1 ] || opts+=(--fresh)
+  [ "$BG" -eq 0 ] || opts+=(--background)
   [ -z "$MODEL" ] || opts+=(-m "$MODEL")
   [ -z "$EFFORT" ] || opts+=(--effort "$EFFORT")
   if ! out=$("$HERDR_WORKTREE" "${opts[@]}" -- "$(cat "$prompt_file")" 2>&1); then
@@ -153,7 +131,6 @@ wanted() {
   case ",$ONLY," in *",$1,"*) return 0 ;; *) return 1 ;; esac
 }
 
-echo "app: ${APP:-none}"
 echo "step: $STEP"
 printf '%-6s %-6s %-40s %-12s %s\n' STEP PART BRANCH ACTION SIDECAR
 FAILED=0 SEEN=0
@@ -195,40 +172,16 @@ for SC in "${SIDECARS[@]}"; do
     sed -n '/^## Prompt/,$p' "$SC" | sed '1d'
   } > "$PROMPT_FILE"
 
-  MODEL_OPT=""
-  [ -z "$MODEL" ] || MODEL_OPT=" --model $(shq "$MODEL")"
-  [ -z "$EFFORT" ] || MODEL_OPT="$MODEL_OPT --effort $(shq "$EFFORT")"
-  if [ "$FORK" -eq 1 ]; then
-    CMD="claude --resume $SID --fork-session$MODEL_OPT -n $(shq "$BRANCH") \"\$(cat $(shq "$PROMPT_FILE"))\""
-  else
-    CMD="claude$MODEL_OPT -n $(shq "$BRANCH") \"\$(cat $(shq "$PROMPT_FILE"))\""
-  fi
-
   if [ "$DRY" -eq 1 ]; then
     printf '%-6s %-6s %-40s %-12s %s\n' "$S" "${P:--}" "$BRANCH" "DRY-RUN" "$SC"
     continue
   fi
 
-  if [ "$APP" = herdr ]; then
-    if ! WT_PATH=$(herdr_spawn "$BRANCH" "$PROMPT_FILE"); then
-      printf '%-6s %-6s %-40s %-12s %s\n' "$S" "${P:--}" "$BRANCH" "FAILED" "$WT_PATH"
-      FAILED=1; continue
-    fi
-    printf '%-6s %-6s %-40s %-12s %s\n' "$S" "${P:--}" "$BRANCH" "SPAWNED" "$WT_PATH (worktree space, under the repo's space)"
-    continue
-  fi
-
-  if ! WT_ID=$(supacode repo worktree-new -r "$SUPACODE_REPO_ID" \
-      --branch "$BRANCH" --base "$BASE_SHA" --no-upstream ${BG[@]+"${BG[@]}"}) || [ -z "$WT_ID" ]; then
-    printf '%-6s %-6s %-40s %-12s %s\n' "$S" "${P:--}" "$BRANCH" "FAILED" "worktree-new failed"
+  if ! WT_PATH=$(herdr_spawn "$BRANCH" "$PROMPT_FILE"); then
+    printf '%-6s %-6s %-40s %-12s %s\n' "$S" "${P:--}" "$BRANCH" "FAILED" "$WT_PATH"
     FAILED=1; continue
   fi
-  WT_PATH=$(printf '%b' "${WT_ID//%/\\x}")
-  if ! TAB_ID=$(supacode tab new -w "$WT_ID" -i "$CMD" --title "claude: $BRANCH" ${BG[@]+"${BG[@]}"}); then
-    printf '%-6s %-6s %-40s %-12s %s\n' "$S" "${P:--}" "$BRANCH" "FAILED" "tab new failed in $WT_PATH"
-    FAILED=1; continue
-  fi
-  printf '%-6s %-6s %-40s %-12s %s\n' "$S" "${P:--}" "$BRANCH" "SPAWNED" "$WT_PATH (tab $TAB_ID)"
+  printf '%-6s %-6s %-40s %-12s %s\n' "$S" "${P:--}" "$BRANCH" "SPAWNED" "$WT_PATH (worktree space, under the repo's space)"
 done
 [ "$SEEN" -eq 1 ] || { echo "error: no sidecar for step $STEP${ONLY:+ with parts $ONLY} (command and wait units are run from the plan's step table, not spawned)" >&2; exit 1; }
 

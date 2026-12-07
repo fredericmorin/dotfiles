@@ -11,18 +11,17 @@ sidecars. For each one it creates a worktree on the sidecar's branch and starts
 a fresh `claude` session with the sidecar prompt in it. It defaults to the
 lowest step that has not been spawned yet.
 
-It works in the app it runs in, shown as `app:` in its output:
-- **Supacode** (`SUPACODE_REPO_ID` set): a Supacode worktree and tab per unit.
-- **Herdr** (the terminal has a `herdr.space` label): a worktree space per unit,
-  listed under the repo's space in the sidebar (when the main checkout has one),
-  made by Herdr's worktree dialog (`my-worktree`, opened through the
-  `worktree-request` mod) so the project's `projects.json` setup runs. Each
-  unit goes through herdr-app's `mods/worktree-request/worktree.sh`, which
-  makes the branch at the base ref and has the dialog check it out.
-  `--background` has no effect there: each new space is shown.
-  Units go one at a time: the next dialog opens once the previous checkout is
-  complete. A unit whose dialog closed without creating anything fails within
-  ~15s and its branch is deleted, so rerunning with `--only` retries it.
+It runs in a Herdr terminal (one with a `herdr.space` label): a worktree space
+per unit, listed under the repo's space in the sidebar (when the main checkout
+has one), made by Herdr's worktree dialog (`my-worktree`, opened through the
+`worktree-request` mod) so the project's `projects.json` setup runs. Each unit
+goes through herdr-app's `mods/worktree-request/worktree.sh`, which makes the
+branch at the base ref and has the dialog check it out. Each new space is
+shown, unless `--background`, which keeps the shown space (the dialogs still
+show over it). Units go one at a time: the next dialog opens once the previous
+checkout is complete. A unit whose dialog closed without creating anything
+fails within ~15s and its branch is deleted, so rerunning with `--only`
+retries it.
 
 - Pass `--model opus --effort medium --background` by default, unless the user
   asks for another model, effort, or a foreground launch.
@@ -44,6 +43,5 @@ It works in the app it runs in, shown as `app:` in its output:
   `! git fetch origin && ~/.claude/skills/fanout-run-step/spawn.sh <plan.md> --step N -B origin/master --model opus --effort medium --background`
   (add `--dry-run` to preview). The script does not check that the previous
   step is done, so tell the user to confirm that first.
-- Only the app creates the worktrees (Supacode, or Herdr's worktree dialog),
-  so the setup script runs. Never use `git worktree add`, create branches by
+- Only Herdr's worktree dialog creates the worktrees, so the setup script runs. Never use `git worktree add`, create branches by
   hand, or start `claude` directly.
