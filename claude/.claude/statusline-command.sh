@@ -115,6 +115,7 @@ magenta="${esc}[35m"       # git-branch
 yellow="${esc}[33m"        # git-changes
 red="${esc}[31m"           # rate limit high
 orange="${esc}[38;5;208m"  # 256-color orange: context fill
+white="${esc}[97m"         # rate limit low
 
 sep="${gray}|${reset}"
 
@@ -125,7 +126,7 @@ limit_widget() {  # label, pct, eta -> sets $widget
   [ "$2" -lt 0 ] && return
   if [ "$2" -ge 80 ]; then c="$red"
   elif [ "$2" -ge 50 ]; then c="$yellow"
-  else c="$gray"; fi
+  else c="$white"; fi
   widget="${c}$1:$2%${reset}${3:+ ${gray}$3${reset}}"
 }
 
