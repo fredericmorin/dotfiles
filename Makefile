@@ -67,7 +67,6 @@ $(eval $(call BREW_PACKAGE_TARGET,uv))
 $(eval $(call BREW_PACKAGE_TARGET,deja))
 $(eval $(call BREW_PACKAGE_TARGET,pyenv))
 $(eval $(call BREW_PACKAGE_TARGET,python@3.14,/opt/homebrew/bin/python3.14))
-$(eval $(call BREW_PACKAGE_TARGET,supacode,/Applications/supacode.app))
 
 .PHONY: brew
 brew: /opt/homebrew/bin/brew $(BREW_TARGETS)
