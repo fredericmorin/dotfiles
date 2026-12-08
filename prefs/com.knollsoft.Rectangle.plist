@@ -3,27 +3,25 @@
 <plist version="1.0">
 <dict>
 	<key>NSStatusItem Preferred Position Item-0</key>
-	<real>485</real>
-	<key>NSWindow Frame SUStatusFrame</key>
-	<string>664 708 400 135 0 0 1728 1079 </string>
-	<key>NSWindow Frame SUUpdateAlert</key>
-	<string>1410 762 620 398 0 0 3440 1415 </string>
+	<real>618</real>
 	<key>SUEnableAutomaticChecks</key>
 	<false/>
 	<key>SUHasLaunchedBefore</key>
 	<true/>
 	<key>SULastCheckTime</key>
-	<date>2024-02-14T03:43:23Z</date>
-	<key>SUUpdateRelaunchingMarker</key>
-	<true/>
+	<date>2024-01-08T15:02:43Z</date>
 	<key>alternateDefaultShortcuts</key>
 	<false/>
-	<key>disabledApps</key>
-	<string>[]</string>
+	<key>hideMenubarIcon</key>
+	<false/>
+	<key>landscapeSnapAreas</key>
+	<string>[3,{"action":16},1,{"action":15},6,{"action":13},4,{"action":21},7,{"compound":-4},5,{"action":23},2,{"action":2},8,{"action":14}]</string>
 	<key>lastVersion</key>
-	<string>106</string>
+	<string>81</string>
 	<key>launchOnLogin</key>
 	<true/>
+	<key>portraitSnapAreas</key>
+	<string>null</string>
 	<key>reflowTodo</key>
 	<dict>
 		<key>keyCode</key>
