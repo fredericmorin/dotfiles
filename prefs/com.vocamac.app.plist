@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSWindow Frame VocaMac.Window.v3</key>
+	<string>1100 457 1240 800 0 0 3440 1410 </string>
+	<key>calm.lastMainPage</key>
+	<string>styles</string>
+	<key>calm.styles.tab</key>
+	<string>code</string>
+	<key>vocamac.activationMode</key>
+	<string>pushToTalk</string>
+	<key>vocamac.crashReports.lastSeen</key>
+	<date>2026-12-08T21:21:04Z</date>
+	<key>vocamac.dictation.processWhileSpeaking</key>
+	<true/>
+	<key>vocamac.dictationTone</key>
+	<string>voca</string>
+	<key>vocamac.dictionary.lastFrequentNameScan</key>
+	<date>2026-12-08T21:24:27Z</date>
+	<key>vocamac.dictionary.learnModeDefaultSettled</key>
+	<true/>
+	<key>vocamac.doubleTapThreshold</key>
+	<real>0.40000000000000002</real>
+	<key>vocamac.duckOtherAudio.enabled</key>
+	<false/>
+	<key>vocamac.hasCompletedOnboarding</key>
+	<true/>
+	<key>vocamac.hotKeyCode</key>
+	<integer>79</integer>
+	<key>vocamac.hotKeyModifiers</key>
+	<integer>16</integer>
+	<key>vocamac.launchAtLogin</key>
+	<true/>
+	<key>vocamac.models.compiledBuild.large-v3-v20240930_626MB</key>
+	<string>26B131</string>
+	<key>vocamac.models.compiledBuild.parakeet-tdt-0.6b-v3</key>
+	<string>26B131</string>
+	<key>vocamac.models.compiledBuild.small</key>
+	<string>26B131</string>
+	<key>vocamac.models.compiledBuild.tiny</key>
+	<string>26B131</string>
+	<key>vocamac.models.usageLog</key>
+	<data>
+	eyJzcGVlY2gubGFyZ2UtdjMtdjIwMjQwOTMwXzYyNk1CIjp7Imxhc3RVc2VkIjo4MTg0
+	NTg5NjYuNDQxMTY3LCJmaXJzdFNlZW4iOjgxODQ1ODE1Ni40MzQ5NjN9LCJzcGVlY2gu
+	c21hbGwiOnsibGFzdFVzZWQiOjgxODQ1ODEzMy41NzA1ODEsImZpcnN0U2VlbiI6ODE4
+	NDU3NzkyLjgyOTI2N30sInNwZWVjaC5wYXJha2VldC10ZHQtMC42Yi12MyI6eyJsYXN0
+	VXNlZCI6ODE4NDU4MjU3LjA0OTE5LCJmaXJzdFNlZW4iOjgxODQ1ODEyOS44MzAyOTd9
+	LCJzcGVlY2gudGlueSI6eyJsYXN0VXNlZCI6ODE4NDU3NzkyLjgyODAzNCwiZmlyc3RT
+	ZWVuIjo4MTg0NTc2ODMuODgwMTMzfX0=
+	</data>
+	<key>vocamac.numberWriting.decided</key>
+	<true/>
+	<key>vocamac.pauseSpotify.enabled</key>
+	<false/>
+	<key>vocamac.permissions.askedForAccessibility</key>
+	<true/>
+	<key>vocamac.permissions.askedForInputMonitoring</key>
+	<true/>
+	<key>vocamac.selectedAudioChannel</key>
+	<integer>0</integer>
+	<key>vocamac.selectedAudioChannelCount</key>
+	<integer>1</integer>
+	<key>vocamac.selectedAudioChannelDeviceID</key>
+	<string>BuiltInMicrophoneDevice</string>
+	<key>vocamac.selectedModelSize</key>
+	<string>large-v3-v20240930_626MB</string>
+	<key>vocamac.speechModelChosen</key>
+	<true/>
+	<key>vocamac.spokenLanguages</key>
+	<string>en,fr</string>
+	<key>vocamac.update.cachedResponse</key>
+	<string>{"url":"https://api.github.com/repos/VocaHQ/vocamac/releases/463917245","assets_url":"https://api.github.com/repos/VocaHQ/vocamac/releases/463917245/assets","upload_url":"https://uploads.github.com/repos/VocaHQ/vocamac/releases/463917245/assets{?name,label}","html_url":"https://github.com/VocaHQ/vocamac/releases/tag/v1.3.2","id":463917245,"author":{"login":"github-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","gravatar_id":"","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"https://github.com/apps/github-actions","followers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followers","following_url":"https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}","starred_url":"https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions","organizations_url":"https://api.github.com/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/users/github-actions%5Bbot%5D/repos","events_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}","received_events_url":"https://api.github.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_view_type":"public","site_admin":false},"node_id":"RE_kwDORbiN-s4bptC9","tag_name":"v1.3.2","target_commitish":"main","name":"v1.3.2","draft":false,"immutable":false,"prerelease":false,"created_at":"2026-11-30T20:18:35Z","updated_at":"2026-11-30T20:42:11Z","published_at":"2026-11-30T20:42:11Z","assets":[{"url":"https://api.github.com/repos/VocaHQ/vocamac/releases/assets/814361043","id":814361043,"node_id":"RA_kwDORbiN-s4wiinT","name":"checksums.txt","label":"","uploader":{"login":"github-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","gravatar_id":"","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"https://github.com/apps/github-actions","followers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followers","following_url":"https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}","starred_url":"https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions","organizations_url":"https://api.github.com/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/users/github-actions%5Bbot%5D/repos","events_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}","received_events_url":"https://api.github.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_view_type":"public","site_admin":false},"content_type":"text/plain; charset=utf-8","state":"uploaded","size":180,"digest":"sha256:c32ddd6c1cafbe0100641f280697875b0ae0065d09ca515597467c18b3cf4eea","download_count":6,"created_at":"2026-11-30T20:39:57Z","updated_at":"2026-11-30T20:39:57Z","browser_download_url":"https://github.com/VocaHQ/vocamac/releases/download/v1.3.2/checksums.txt"},{"url":"https://api.github.com/repos/VocaHQ/vocamac/releases/assets/814361041","id":814361041,"node_id":"RA_kwDORbiN-s4wiinR","name":"VocaMac-1.3.2-arm64.dmg","label":"","uploader":{"login":"github-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","gravatar_id":"","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"https://github.com/apps/github-actions","followers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followers","following_url":"https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}","starred_url":"https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions","organizations_url":"https://api.github.com/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/users/github-actions%5Bbot%5D/repos","events_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}","received_events_url":"https://api.github.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_view_type":"public","site_admin":false},"content_type":"application/x-apple-diskimage","state":"uploaded","size":114749099,"digest":"sha256:a2709c71c4612db7e3785a1ce6de1f29a9901782e075e86a70ad714b04100369","download_count":287,"created_at":"2026-11-30T20:39:56Z","updated_at":"2026-11-30T20:40:03Z","browser_download_url":"https://github.com/VocaHQ/vocamac/releases/download/v1.3.2/VocaMac-1.3.2-arm64.dmg"},{"url":"https://api.github.com/repos/VocaHQ/vocamac/releases/assets/814361042","id":814361042,"node_id":"RA_kwDORbiN-s4wiinS","name":"VocaMac-1.3.2-arm64.intoto.jsonl","label":"","uploader":{"login":"github-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","gravatar_id":"","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"https://github.com/apps/github-actions","followers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followers","following_url":"https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}","starred_url":"https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions","organizations_url":"https://api.github.com/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/users/github-actions%5Bbot%5D/repos","events_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}","received_events_url":"https://api.github.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_view_type":"public","site_admin":false},"content_type":"application/octet-stream","state":"uploaded","size":1674,"digest":"sha256:a901f89767a31086cd176061a73cc811936040505e0c55f0611d5ee92c1f634e","download_count":1,"created_at":"2026-11-30T20:39:57Z","updated_at":"2026-11-30T20:39:57Z","browser_download_url":"https://github.com/VocaHQ/vocamac/releases/download/v1.3.2/VocaMac-1.3.2-arm64.intoto.jsonl"},{"url":"https://api.github.com/repos/VocaHQ/vocamac/releases/assets/814361045","id":814361045,"node_id":"RA_kwDORbiN-s4wiinV","name":"VocaMac-1.3.2-arm64.sigstore.json","label":"","uploader":{"login":"github-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","gravatar_id":"","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"https://github.com/apps/github-actions","followers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followers","following_url":"https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}","starred_url":"https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions","organizations_url":"https://api.github.com/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/users/github-actions%5Bbot%5D/repos","events_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}","received_events_url":"https://api.github.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_view_type":"public","site_admin":false},"content_type":"application/json","state":"uploaded","size":10496,"digest":"sha256:0ac068f3089d32d9dc9e51559d1d6cca072bba277a594e16d49e619f52eaaa5e","download_count":1,"created_at":"2026-11-30T20:39:57Z","updated_at":"2026-11-30T20:39:57Z","browser_download_url":"https://github.com/VocaHQ/vocamac/releases/download/v1.3.2/VocaMac-1.3.2-arm64.sigstore.json"},{"url":"https://api.github.com/repos/VocaHQ/vocamac/releases/assets/814361050","id":814361050,"node_id":"RA_kwDORbiN-s4wiina","name":"VocaMac-1.3.2-arm64.zip","label":"","uploader":{"login":"github-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","gravatar_id":"","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"https://github.com/apps/github-actions","followers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followers","following_url":"https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}","starred_url":"https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions","organizations_url":"https://api.github.com/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/users/github-actions%5Bbot%5D/repos","events_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}","received_events_url":"https://api.github.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_view_type":"public","site_admin":false},"content_type":"application/zip","state":"uploaded","size":113280429,"digest":"sha256:c0c607a7cf5d250c564bba18c77e5d2dc1e6e9087a4e416865e5acf5743b6fdd","download_count":11,"created_at":"2026-11-30T20:39:57Z","updated_at":"2026-11-30T20:40:01Z","browser_download_url":"https://github.com/VocaHQ/vocamac/releases/download/v1.3.2/VocaMac-1.3.2-arm64.zip"}],"tarball_url":"https://api.github.com/repos/VocaHQ/vocamac/tarball/v1.3.2","zipball_url":"https://api.github.com/repos/VocaHQ/vocamac/zipball/v1.3.2","body":"&gt; **VocaMac 1.3.2** fixes long dictations with SenseVoice Neural Engine and puts fewer stray full stops and capitals into English dictation. Everything still runs on your Mac unless you choose otherwise.\n\n### Fixes\n\n- **SenseVoice Neural Engine over 30 seconds:** a dictation longer than about 30 seconds failed with \"Size (…) of dimension (1) is not in allowed range (3200..480000)\". VocaMac now decodes it in pieces of up to 30 seconds, cut where you paused, and joins them. [#454](https://github.com/VocaHQ/vocamac/pull/454) (fixes [#452](https://github.com/VocaHQ/vocamac/issues/452))\n- **Full stops at a thinking pause:** speech engines often write a full stop wherever you pause, and the next word then gets a capital (\"I went to the. Store\"). VocaMac now joins those back into one sentence. Where the engine's word timings show you spoke straight through, the full stop is left alone, since the engine put it there from your words. [#451](https://github.com/VocaHQ/vocamac/pull/451), [#453](https://github.com/VocaHQ/vocamac/pull/453)\n- **Capitals in the wrong place:** a lone \"i\" is written \"I\", a word after an abbreviation such as \"e.g.\" or \"Dr.\" keeps its own case, and text inserted mid-sentence starts in lowercase. [#451](https://github.com/VocaHQ/vocamac/pull/451), [#453](https://github.com/VocaHQ/vocamac/pull/453)\n\n### Install or update\n\nDownload `VocaMac-1.3.2-arm64.dmg` below, open it, and drag VocaMac to Applications. The app is Developer ID signed and notarized by Apple. On first launch, grant **Microphone**, **Accessibility**, and **Input Monitoring**. Or update from **Settings → About → Check for Updates**. Homebrew:\n\n```sh\nbrew update &amp;&amp; brew upgrade --cask vocamac\n```\n\nRequires an Apple Silicon Mac on macOS 14 Sonoma or later. Apple Speech requires macOS 26 or later; Parakeet Redux requires macOS 15 or later. Tiny Whisper is bundled; other speech and cleanup models download once and then run offline.\n\nSHA-256 checksums for the DMG and ZIP are in `checksums.txt`. Signed build provenance is attached as `VocaMac-1.3.2-arm64.sigstore.json`; check a download with `gh attestation verify VocaMac-1.3.2-arm64.dmg --bundle VocaMac-1.3.2-arm64.sigstore.json -R VocaHQ/vocamac`.\n\n[All changes since v1.3.1](https://github.com/VocaHQ/vocamac/compare/v1.3.1...v1.3.2)\n"}</string>
+	<key>vocamac.update.etag</key>
+	<string>W/"5300467ff41fb54c7a12ec138314da9658216f8bb116acb5cba41e7f689fae9b"</string>
+	<key>vocamac.update.lastCheck</key>
+	<real>1796764864.536525</real>
+	<key>vocamac.writingStyle.automatic</key>
+	<true/>
+	<key>vocamac.writingStyle.bindings</key>
+	<string>{"schemaVersion":1,"bindings":[{"processName":"Herdr","intent":"preserve","bundleIdentifier":"dev.herdr.app","id":"dev.herdr.app","style":"code","isEnabled":true,"cleanup":"inherit","displayName":"Herdr"}]}</string>
+</dict>
+</plist>

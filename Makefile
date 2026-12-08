@@ -50,6 +50,12 @@ $(eval $(call BREW_PACKAGE_TARGET,rectangle,/Applications/Rectangle.app))
 $(eval $(call BREW_PACKAGE_TARGET,stats,/Applications/Stats.app))
 $(eval $(call BREW_PACKAGE_TARGET,caffeine,/Applications/Caffeine.app))
 $(eval $(call BREW_PACKAGE_TARGET,thaw@beta,/Applications/Thaw.app))
+# third-party tap: Homebrew only loads it once trusted
+BREW_TARGETS += /Applications/VocaMac.app
+/Applications/VocaMac.app:
+	brew tap vocahq/vocamac
+	brew trust vocahq/vocamac
+	brew install --cask vocamac
 # term
 $(eval $(call BREW_PACKAGE_TARGET,ripgrep,/opt/homebrew/bin/rg))
 $(eval $(call BREW_PACKAGE_TARGET,fd))
@@ -81,6 +87,7 @@ check:
 PREFS += eu.exelban.Stats
 PREFS += com.knollsoft.Rectangle
 PREFS += com.stonerl.Thaw
+PREFS += com.vocamac.app
 
 # dump live prefs into the repo as diffable XML
 .PHONY: prefs-save
@@ -103,3 +110,20 @@ prefs-load:
 		defaults import $$d prefs/$$d.plist && echo "loaded $$d"; \
 	done
 	killall cfprefsd
+
+#####################
+# launch agents
+
+LAUNCH_AGENTS += local.dictation-key-f18
+
+# copied, not stowed: launchd may skip symlinked plists at login
+.PHONY: launchagents
+launchagents:
+	@mkdir -p $(HOME)/Library/LaunchAgents
+	@for a in ${LAUNCH_AGENTS}; do \
+		plutil -lint launchagents/$$a.plist >/dev/null || exit 1; \
+		launchctl bootout gui/$$(id -u)/$$a 2>/dev/null || true; \
+		cp launchagents/$$a.plist $(HOME)/Library/LaunchAgents/ || exit 1; \
+		launchctl bootstrap gui/$$(id -u) $(HOME)/Library/LaunchAgents/$$a.plist || exit 1; \
+		echo "loaded $$a"; \
+	done
