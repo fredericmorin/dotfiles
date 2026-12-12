@@ -7,7 +7,6 @@ STOWS += vim
 STOWS += zsh
 STOWS += bins
 STOWS += claude
-STOWS += iTerm2
 
 # Work machine: ~/.claude is the work profile (settings.json from ~/flare/config) and the
 # personal one is ~/.claude-personal, so skip settings.json in ~/.claude and stow the claude
