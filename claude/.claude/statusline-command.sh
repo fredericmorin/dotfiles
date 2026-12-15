@@ -86,23 +86,6 @@ if [ -n "$transcript" ] && [ -f "$transcript" ]; then
   fi
 fi
 
-# Sandbox state. Neither stdin nor the hook payloads expose it, so read
-# sandbox.enabled from the settings chain the way the CLI merges it: managed
-# policy first, then local (what /sandbox writes), project, and user.
-set --
-for f in \
-  "/Library/Application Support/ClaudeCode/managed-settings.json" \
-  "${project_dir}/.claude/settings.local.json" \
-  "${project_dir}/.claude/settings.json" \
-  "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"
-do
-  [ -f "$f" ] && set -- "$@" "$f"
-done
-sandbox_enabled=""
-[ $# -gt 0 ] && sandbox_enabled=$(jq -rn '
-  first(inputs | .sandbox.enabled | select(. != null) | tostring) // ""' "$@" 2>/dev/null)
-[ -n "$CLAUDE_CODE_FORCE_SANDBOX" ] && sandbox_enabled="true"
-
 # --- ANSI colors (mapping ccstatusline widget colors) ------------------------
 esc=$(printf '\033')
 reset="${esc}[0m"
@@ -181,6 +164,32 @@ if [ -n "$gitdir" ]; then
     changes="+${add} -${del}"
   fi
 fi
+
+# Sandbox state. Neither stdin nor the hook payloads expose it, so read
+# sandbox.enabled from the settings chain the way the CLI merges it: managed
+# policy first, then local (what /sandbox writes), project, and user.
+# In a git worktree /sandbox writes the main checkout's local settings; the
+# worktree's gitdir has a "commondir" file pointing at the main .git.
+main_local=""
+if [ -n "$gitdir" ] && [ -f "$gitdir/commondir" ]; then
+  read -r commondir < "$gitdir/commondir"
+  case "$commondir" in /*) ;; *) commondir="$gitdir/$commondir" ;; esac
+  main_local="$commondir/../.claude/settings.local.json"
+fi
+set --
+for f in \
+  "/Library/Application Support/ClaudeCode/managed-settings.json" \
+  "${project_dir}/.claude/settings.local.json" \
+  "$main_local" \
+  "${project_dir}/.claude/settings.json" \
+  "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"
+do
+  [ -f "$f" ] && set -- "$@" "$f"
+done
+sandbox_enabled=""
+[ $# -gt 0 ] && sandbox_enabled=$(jq -rn '
+  first(inputs | .sandbox.enabled | select(. != null) | tostring) // ""' "$@" 2>/dev/null)
+[ -n "$CLAUDE_CODE_FORCE_SANDBOX" ] && sandbox_enabled="true"
 
 # --- assemble ----------------------------------------------------------------
 out="${sid}"
