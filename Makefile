@@ -64,6 +64,10 @@ $(eval $(call BREW_PACKAGE_TARGET,jq))
 $(eval $(call BREW_PACKAGE_TARGET,yq))
 $(eval $(call BREW_PACKAGE_TARGET,htop))
 $(eval $(call BREW_PACKAGE_TARGET,direnv))
+# claude
+$(eval $(call BREW_PACKAGE_TARGET,claude-code@latest,/opt/homebrew/bin/claude))
+# lets Claude Code read PDF content (pdftotext)
+$(eval $(call BREW_PACKAGE_TARGET,poppler,/opt/homebrew/bin/pdftotext))
 # dev
 $(eval $(call BREW_PACKAGE_TARGET,git))
 $(eval $(call BREW_PACKAGE_TARGET,git-gui))
