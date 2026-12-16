@@ -31,6 +31,7 @@ export PS1='$(show_virtual_env)'$PS1
 alias ghub='open /Applications/lghub.app/Contents/MacOS/lghub_agent.app; open /Applications/lghub.app/Contents/MacOS/lghub_updater.app; open /Applications/lghub.app'
 # shellcheck disable=SC2142
 alias ghub-kill='sudo kill $(ps aux | grep lghub | grep -v grep | awk '\''{print $2}'\'');'
+alias fix-cmd-space='killall "Siri AI"'
 
 # workflow
 export DOCKER_SCOUT_DISABLE=true
