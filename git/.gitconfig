@@ -18,6 +18,7 @@
       n=$(git rev-list --count \"$m..$b\" --) || return 1; \
       test \"$n\" -eq 0 || { echo \"$b has $n commit(s) not in $m, refusing to delete\" >&2; return 1; }; \
       git checkout \"$m\" && git branch -D \"$b\"; }; f"
+    ff = pull --ff-only
 	reb = rebase -i --autosquash
 	rebom = !git rebase -i --autosquash "origin/$(git defbranch)"
 	rebort = rebase --abort
