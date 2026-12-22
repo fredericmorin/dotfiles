@@ -11,7 +11,9 @@ sidecars. For each one it creates a worktree on the sidecar's branch and starts
 a fresh `claude` session with the sidecar prompt in it. It defaults to the
 lowest step that has not been spawned yet.
 
-It runs in a Herdr terminal (one with a `herdr.space` label): a worktree space
+It has two modes, picked by whether `herdr-app` is on PATH.
+
+**With the Herdr app**, it runs in a Herdr terminal (one with a `herdr.space` label): a worktree space
 per unit, listed under the repo's space in the sidebar (when the main checkout
 has one), made by Herdr's worktree dialog (`my-worktree`, opened through the
 `worktree-request` mod) so the project's `projects.json` setup runs. Each unit
@@ -22,6 +24,14 @@ show over it). Units go one at a time: the next dialog opens once the previous
 checkout is complete. A unit whose dialog closed without creating anything
 fails within ~15s and its branch is deleted, so rerunning with `--only`
 retries it.
+
+**Without it** (a remote machine with only Herdr's core), it needs just `hc`
+and `claude`, and works with the app closed or offline. It makes each checkout
+in the main checkout's `.claude/worktrees/`, runs `direnv allow` on its
+`.envrc` if there is one, and starts Claude in a terminal of the core, labelled
+so the app shows it as a new space. `projects.json` setup does not run. Spaces
+always open in the background, so `--background` changes nothing. A unit that
+fails leaves no branch or checkout, so rerunning with `--only` retries it.
 
 - Pass `--model opus --effort medium --background` by default, unless the user
   asks for another model, effort, or a foreground launch.
@@ -43,5 +53,6 @@ retries it.
   `! git fetch origin && ~/.claude/skills/fanout-run-step/spawn.sh <plan.md> --step N -B origin/master --model opus --effort medium --background`
   (add `--dry-run` to preview). The script does not check that the previous
   step is done, so tell the user to confirm that first.
-- Only Herdr's worktree dialog creates the worktrees, so the setup script runs. Never use `git worktree add`, create branches by
-  hand, or start `claude` directly.
+- Only `spawn.sh` makes the worktrees, in both modes, so their setup runs.
+  Never use `git worktree add`, create branches by hand, or start `claude`
+  directly.
