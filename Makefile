@@ -49,6 +49,7 @@ $(eval $(call BREW_PACKAGE_TARGET,rectangle,/Applications/Rectangle.app))
 $(eval $(call BREW_PACKAGE_TARGET,stats,/Applications/Stats.app))
 $(eval $(call BREW_PACKAGE_TARGET,caffeine,/Applications/Caffeine.app))
 $(eval $(call BREW_PACKAGE_TARGET,thaw@beta,/Applications/Thaw.app))
+$(eval $(call BREW_PACKAGE_TARGET,monitorcontrol,/Applications/MonitorControl.app))
 # third-party tap: Homebrew only loads it once trusted
 BREW_TARGETS += /Applications/VocaMac.app
 /Applications/VocaMac.app:
@@ -91,6 +92,7 @@ PREFS += eu.exelban.Stats
 PREFS += com.knollsoft.Rectangle
 PREFS += com.stonerl.Thaw
 PREFS += com.vocamac.app
+PREFS += app.monitorcontrol.MonitorControl
 
 # dump live prefs into the repo as diffable XML
 .PHONY: prefs-save

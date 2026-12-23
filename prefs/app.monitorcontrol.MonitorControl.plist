@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSWindow Frame SUStatusFrame</key>
+	<string>1720 1092 400 134 0 0 3840 1590 </string>
+	<key>NSWindow Frame com.sindresorhus.Settings.FrameAutosaveName</key>
+	<string>1555 830 730 500 0 0 3840 1590 </string>
+	<key>SUEnableAutomaticChecks</key>
+	<false/>
+	<key>SUHasLaunchedBefore</key>
+	<true/>
+	<key>SULastCheckTime</key>
+	<date>2026-12-23T02:23:24Z</date>
+	<key>SUUpdateGroupIdentifier</key>
+	<integer>2730470434</integer>
+	<key>SwBrightness(DELLU4025QW426817160@3)</key>
+	<real>1</real>
+	<key>appAlreadyLaunched</key>
+	<true/>
+	<key>buildNumber</key>
+	<integer>7152</integer>
+	<key>disableCombinedBrightness</key>
+	<true/>
+	<key>disableSmoothBrightness</key>
+	<true/>
+	<key>enableBrightnessSync</key>
+	<true/>
+	<key>enableSliderPercent</key>
+	<false/>
+	<key>enableSliderSnap</key>
+	<true/>
+	<key>hideAppleFromMenu</key>
+	<true/>
+	<key>hideVolume</key>
+	<false/>
+	<key>isTouched16(DELLU4025QW426817160@3)</key>
+	<true/>
+	<key>isTouched18(DELLU4025QW426817160@3)</key>
+	<true/>
+	<key>maxDDC16(DELLU4025QW426817160@3)</key>
+	<integer>100</integer>
+	<key>maxDDC18(DELLU4025QW426817160@3)</key>
+	<integer>100</integer>
+	<key>maxDDC98(DELLU4025QW426817160@3)</key>
+	<integer>100</integer>
+	<key>separateCombinedScale</key>
+	<false/>
+	<key>showContrast</key>
+	<true/>
+	<key>showTickMarks</key>
+	<true/>
+	<key>useFineScaleBrightness</key>
+	<false/>
+	<key>value16(ColourLCD155241039@1)</key>
+	<real>1</real>
+	<key>value16(DELLU4025QW426817160@3)</key>
+	<real>0.875</real>
+	<key>value18(DELLU4025QW426817160@3)</key>
+	<real>0.75</real>
+	<key>value98(DELLU4025QW426817160@3)</key>
+	<real>0.11999999731779099</real>
+</dict>
+</plist>

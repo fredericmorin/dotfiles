@@ -136,7 +136,7 @@
 	<key>Network_usageReset</key>
 	<string>Once per day</string>
 	<key>Network_usageReset_next</key>
-	<integer>1796792400</integer>
+	<integer>1798002000</integer>
 	<key>Network_widgetActivationThreshold</key>
 	<integer>0</integer>
 	<key>RAM_barChart_position</key>
@@ -248,18 +248,18 @@
 	<key>support_pending</key>
 	<false/>
 	<key>support_pending_ts</key>
-	<integer>1793728869</integer>
+	<integer>1797989338</integer>
 	<key>support_ts</key>
-	<integer>1793729808</integer>
+	<integer>1797989338</integer>
 	<key>telemetry</key>
 	<true/>
 	<key>temperature_units</key>
 	<string>celsius</string>
 	<key>updater_check_ts</key>
-	<integer>1795185606</integer>
+	<integer>1797989338</integer>
 	<key>updater_install_ts</key>
-	<integer>1795185613</integer>
+	<integer>1797989347</integer>
 	<key>version</key>
-	<string>3.1.0</string>
+	<string>3.1.5</string>
 </dict>
 </plist>

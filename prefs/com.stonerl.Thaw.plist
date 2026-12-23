@@ -12,32 +12,35 @@
 	<false/>
 	<key>DisplayIceBarConfigurations</key>
 	<data>
-	eyIzQkM5MjU5MS1ERUMxLTQzNzgtQjU1Ri1EODlDMDdCMzUzNDMiOnsidXNlSWNlQmFy
-	IjpmYWxzZSwiYWx3YXlzU2hvd0hpZGRlbkl0ZW1zIjp0cnVlLCJpY2VCYXJMYXlvdXQi
-	OjAsIml0ZW1TcGFjaW5nT2Zmc2V0IjotMTQsImljZUJhckxvY2F0aW9uIjowLCJncmlk
-	Q29sdW1ucyI6NH0sIkVBMTAwMjdFLTNDMTEtNDA2Mi05MEMyLTIwNjU1MTY4RDdFNSI6
-	eyJ1c2VJY2VCYXIiOmZhbHNlLCJhbHdheXNTaG93SGlkZGVuSXRlbXMiOnRydWUsImlj
-	ZUJhckxheW91dCI6MCwiaXRlbVNwYWNpbmdPZmZzZXQiOi0xNCwiaWNlQmFyTG9jYXRp
-	b24iOjAsImdyaWRDb2x1bW5zIjo0fSwiQTU4OEE0NkItRkFDNy00QUI0LUIyNDMtREUx
-	QTQwMUEwNzhEIjp7ImFsd2F5c1Nob3dIaWRkZW5JdGVtcyI6dHJ1ZSwiZ3JpZENvbHVt
-	bnMiOjQsImljZUJhckxvY2F0aW9uIjowLCJ1c2VJY2VCYXIiOmZhbHNlLCJpdGVtU3Bh
-	Y2luZ09mZnNldCI6LTE0LCJpY2VCYXJMYXlvdXQiOjB9LCI2REUzMDgzOC1FRjY1LTQx
-	MDUtQTdGNC1FRTU5MUJGODc2OTYiOnsidXNlSWNlQmFyIjpmYWxzZSwiYWx3YXlzU2hv
-	d0hpZGRlbkl0ZW1zIjp0cnVlLCJpY2VCYXJMYXlvdXQiOjAsIml0ZW1TcGFjaW5nT2Zm
-	c2V0IjotMTQsImljZUJhckxvY2F0aW9uIjowLCJncmlkQ29sdW1ucyI6NH0sIjM3RDg4
-	MzJBLTJENjYtMDJDQS1COUY3LThGMzBBMzAxQjIzMCI6eyJ1c2VJY2VCYXIiOnRydWUs
-	ImFsd2F5c1Nob3dIaWRkZW5JdGVtcyI6dHJ1ZSwiaWNlQmFyTGF5b3V0IjowLCJpdGVt
-	U3BhY2luZ09mZnNldCI6LTE0LCJpY2VCYXJMb2NhdGlvbiI6MCwiZ3JpZENvbHVtbnMi
-	OjR9LCJCRjM0Q0E0My0yMzg3LTRERkUtQTMwNS01ODk1QTQ1NjJFNkUiOnsidXNlSWNl
-	QmFyIjpmYWxzZSwiYWx3YXlzU2hvd0hpZGRlbkl0ZW1zIjp0cnVlLCJpY2VCYXJMYXlv
-	dXQiOjAsIml0ZW1TcGFjaW5nT2Zmc2V0IjotMTQsImljZUJhckxvY2F0aW9uIjowLCJn
-	cmlkQ29sdW1ucyI6NH0sIkFEOThFNzdBLUZFMDUtNEVGMS1CODU3LUExNjMzNTYzRkM3
-	OSI6eyJ1c2VJY2VCYXIiOmZhbHNlLCJhbHdheXNTaG93SGlkZGVuSXRlbXMiOnRydWUs
-	ImljZUJhckxheW91dCI6MCwiaXRlbVNwYWNpbmdPZmZzZXQiOi0xNCwiaWNlQmFyTG9j
-	YXRpb24iOjAsImdyaWRDb2x1bW5zIjo0fSwiMTI0RUI2MDQtRTVBNC00OTkyLTk3NTIt
-	NTAxNDEwQUQ1ODVGIjp7InVzZUljZUJhciI6ZmFsc2UsImFsd2F5c1Nob3dIaWRkZW5J
-	dGVtcyI6dHJ1ZSwiaWNlQmFyTGF5b3V0IjowLCJpdGVtU3BhY2luZ09mZnNldCI6LTE0
-	LCJpY2VCYXJMb2NhdGlvbiI6MCwiZ3JpZENvbHVtbnMiOjR9fQ==
+	eyIzQkM5MjU5MS1ERUMxLTQzNzgtQjU1Ri1EODlDMDdCMzUzNDMiOnsiaXRlbVNwYWNp
+	bmdPZmZzZXQiOi0xNCwiZ3JpZENvbHVtbnMiOjQsImljZUJhckxheW91dCI6MCwiaWNl
+	QmFyTG9jYXRpb24iOjAsInVzZUljZUJhciI6ZmFsc2UsImFsd2F5c1Nob3dIaWRkZW5J
+	dGVtcyI6dHJ1ZX0sIkVBMTAwMjdFLTNDMTEtNDA2Mi05MEMyLTIwNjU1MTY4RDdFNSI6
+	eyJpdGVtU3BhY2luZ09mZnNldCI6LTE0LCJpY2VCYXJMYXlvdXQiOjAsImljZUJhckxv
+	Y2F0aW9uIjowLCJncmlkQ29sdW1ucyI6NCwidXNlSWNlQmFyIjpmYWxzZSwiYWx3YXlz
+	U2hvd0hpZGRlbkl0ZW1zIjp0cnVlfSwiMzdEODgzMkEtMkQ2Ni0wMkNBLUI5RjctOEYz
+	MEEzMDFCMjMwIjp7Iml0ZW1TcGFjaW5nT2Zmc2V0IjotMTQsImdyaWRDb2x1bW5zIjo0
+	LCJpY2VCYXJMYXlvdXQiOjAsImljZUJhckxvY2F0aW9uIjowLCJ1c2VJY2VCYXIiOnRy
+	dWUsImFsd2F5c1Nob3dIaWRkZW5JdGVtcyI6dHJ1ZX0sIkJGMzRDQTQzLTIzODctNERG
+	RS1BMzA1LTU4OTVBNDU2MkU2RSI6eyJpdGVtU3BhY2luZ09mZnNldCI6LTE0LCJncmlk
+	Q29sdW1ucyI6NCwiaWNlQmFyTGF5b3V0IjowLCJpY2VCYXJMb2NhdGlvbiI6MCwidXNl
+	SWNlQmFyIjpmYWxzZSwiYWx3YXlzU2hvd0hpZGRlbkl0ZW1zIjp0cnVlfSwiQTU4OEE0
+	NkItRkFDNy00QUI0LUIyNDMtREUxQTQwMUEwNzhEIjp7Iml0ZW1TcGFjaW5nT2Zmc2V0
+	IjotMTQsImdyaWRDb2x1bW5zIjo0LCJpY2VCYXJMYXlvdXQiOjAsImljZUJhckxvY2F0
+	aW9uIjowLCJ1c2VJY2VCYXIiOmZhbHNlLCJhbHdheXNTaG93SGlkZGVuSXRlbXMiOnRy
+	dWV9LCJBRDk4RTc3QS1GRTA1LTRFRjEtQjg1Ny1BMTYzMzU2M0ZDNzkiOnsiaXRlbVNw
+	YWNpbmdPZmZzZXQiOi0xNCwiZ3JpZENvbHVtbnMiOjQsImljZUJhckxheW91dCI6MCwi
+	aWNlQmFyTG9jYXRpb24iOjAsInVzZUljZUJhciI6ZmFsc2UsImFsd2F5c1Nob3dIaWRk
+	ZW5JdGVtcyI6dHJ1ZX0sIjZERTMwODM4LUVGNjUtNDEwNS1BN0Y0LUVFNTkxQkY4NzY5
+	NiI6eyJpdGVtU3BhY2luZ09mZnNldCI6LTE0LCJncmlkQ29sdW1ucyI6NCwiaWNlQmFy
+	TGF5b3V0IjowLCJpY2VCYXJMb2NhdGlvbiI6MCwidXNlSWNlQmFyIjpmYWxzZSwiYWx3
+	YXlzU2hvd0hpZGRlbkl0ZW1zIjp0cnVlfSwiNzk3RDA4QTYtRjY1MC00RkE1LTkyQzIt
+	NjhENDk1QTE0NjQyIjp7Iml0ZW1TcGFjaW5nT2Zmc2V0IjotMTQsImljZUJhckxheW91
+	dCI6MCwiaWNlQmFyTG9jYXRpb24iOjAsImdyaWRDb2x1bW5zIjo0LCJ1c2VJY2VCYXIi
+	OmZhbHNlLCJhbHdheXNTaG93SGlkZGVuSXRlbXMiOnRydWV9LCIxMjRFQjYwNC1FNUE0
+	LTQ5OTItOTc1Mi01MDE0MTBBRDU4NUYiOnsiaXRlbVNwYWNpbmdPZmZzZXQiOi0xNCwi
+	Z3JpZENvbHVtbnMiOjQsImljZUJhckxheW91dCI6MCwiaWNlQmFyTG9jYXRpb24iOjAs
+	InVzZUljZUJhciI6ZmFsc2UsImFsd2F5c1Nob3dIaWRkZW5JdGVtcyI6dHJ1ZX19
 	</data>
 	<key>EnableAlwaysHiddenSection</key>
 	<false/>
@@ -49,9 +52,9 @@
 	<false/>
 	<key>GlobalDisplayConfiguration</key>
 	<data>
-	eyJ1c2VJY2VCYXIiOmZhbHNlLCJpY2VCYXJMb2NhdGlvbiI6MCwiYWx3YXlzU2hvd0hp
-	ZGRlbkl0ZW1zIjp0cnVlLCJpY2VCYXJMYXlvdXQiOjAsImdyaWRDb2x1bW5zIjo0LCJp
-	dGVtU3BhY2luZ09mZnNldCI6LTE0fQ==
+	eyJpY2VCYXJMb2NhdGlvbiI6MCwiaWNlQmFyTGF5b3V0IjowLCJhbHdheXNTaG93SGlk
+	ZGVuSXRlbXMiOnRydWUsImdyaWRDb2x1bW5zIjo0LCJpdGVtU3BhY2luZ09mZnNldCI6
+	LTE0LCJ1c2VJY2VCYXIiOmZhbHNlfQ==
 	</data>
 	<key>HideApplicationMenus</key>
 	<true/>
@@ -84,8 +87,8 @@
 	<false/>
 	<key>IceIcon</key>
 	<data>
-	eyJoaWRkZW4iOnsiY2F0YWxvZyI6eyJfMCI6IkRvdEZpbGwifX0sIm5hbWUiOiJEb3Qi
-	LCJ2aXNpYmxlIjp7ImNhdGFsb2ciOnsiXzAiOiJEb3RTdHJva2UifX19
+	eyJ2aXNpYmxlIjp7ImNhdGFsb2ciOnsiXzAiOiJEb3RTdHJva2UifX0sIm5hbWUiOiJE
+	b3QiLCJoaWRkZW4iOnsiY2F0YWxvZyI6eyJfMCI6IkRvdEZpbGwifX19
 	</data>
 	<key>IconRefreshInterval</key>
 	<real>0.5</real>
@@ -93,19 +96,21 @@
 	<real>-14</real>
 	<key>KnownDisplays</key>
 	<data>
-	eyI2REUzMDgzOC1FRjY1LTQxMDUtQTdGNC1FRTU5MUJGODc2OTYiOnsibmFtZSI6Ikxp
-	dmluZyBSb29tIChBaXJQbGF5KSIsImhhc05vdGNoIjpmYWxzZX0sIjEyNEVCNjA0LUU1
-	QTQtNDk5Mi05NzUyLTUwMTQxMEFENTg1RiI6eyJuYW1lIjoiTEcgSERSIDRLIiwiaGFz
-	Tm90Y2giOmZhbHNlfSwiMzdEODgzMkEtMkQ2Ni0wMkNBLUI5RjctOEYzMEEzMDFCMjMw
-	Ijp7Im5hbWUiOiJCdWlsdC1pbiBSZXRpbmEgRGlzcGxheSIsImhhc05vdGNoIjp0cnVl
-	fSwiM0JDOTI1OTEtREVDMS00Mzc4LUI1NUYtRDg5QzA3QjM1MzQzIjp7Imhhc05vdGNo
-	IjpmYWxzZSwibmFtZSI6IkRFTEwgVTM4MjREVyJ9LCJCRjM0Q0E0My0yMzg3LTRERkUt
-	QTMwNS01ODk1QTQ1NjJFNkUiOnsibmFtZSI6Ik1FRyAzNDJDIE9MRUQiLCJoYXNOb3Rj
-	aCI6ZmFsc2V9LCJBRDk4RTc3QS1GRTA1LTRFRjEtQjg1Ny1BMTYzMzU2M0ZDNzkiOnsi
-	bmFtZSI6IkRFTEwgVTI3MTVIIiwiaGFzTm90Y2giOmZhbHNlfSwiRUExMDAyN0UtM0Mx
-	MS00MDYyLTkwQzItMjA2NTUxNjhEN0U1Ijp7Im5hbWUiOiJERUxMIFUzNDE5VyIsImhh
-	c05vdGNoIjpmYWxzZX0sIkE1ODhBNDZCLUZBQzctNEFCNC1CMjQzLURFMUE0MDFBMDc4
-	RCI6eyJuYW1lIjoiU09OWSBUViAgKjMwIiwiaGFzTm90Y2giOmZhbHNlfX0=
+	eyJBNTg4QTQ2Qi1GQUM3LTRBQjQtQjI0My1ERTFBNDAxQTA3OEQiOnsibmFtZSI6IlNP
+	TlkgVFYgICozMCIsImhhc05vdGNoIjpmYWxzZX0sIkVBMTAwMjdFLTNDMTEtNDA2Mi05
+	MEMyLTIwNjU1MTY4RDdFNSI6eyJuYW1lIjoiREVMTCBVMzQxOVciLCJoYXNOb3RjaCI6
+	ZmFsc2V9LCIzQkM5MjU5MS1ERUMxLTQzNzgtQjU1Ri1EODlDMDdCMzUzNDMiOnsiaGFz
+	Tm90Y2giOmZhbHNlLCJuYW1lIjoiREVMTCBVMzgyNERXIn0sIkFEOThFNzdBLUZFMDUt
+	NEVGMS1CODU3LUExNjMzNTYzRkM3OSI6eyJoYXNOb3RjaCI6ZmFsc2UsIm5hbWUiOiJE
+	RUxMIFUyNzE1SCJ9LCIzN0Q4ODMyQS0yRDY2LTAyQ0EtQjlGNy04RjMwQTMwMUIyMzAi
+	OnsiaGFzTm90Y2giOnRydWUsIm5hbWUiOiJCdWlsdC1pbiBSZXRpbmEgRGlzcGxheSJ9
+	LCJCRjM0Q0E0My0yMzg3LTRERkUtQTMwNS01ODk1QTQ1NjJFNkUiOnsiaGFzTm90Y2gi
+	OmZhbHNlLCJuYW1lIjoiTUVHIDM0MkMgT0xFRCJ9LCI3OTdEMDhBNi1GNjUwLTRGQTUt
+	OTJDMi02OEQ0OTVBMTQ2NDIiOnsiaGFzTm90Y2giOmZhbHNlLCJuYW1lIjoiREVMTCBV
+	NDAyNVFXIn0sIjZERTMwODM4LUVGNjUtNDEwNS1BN0Y0LUVFNTkxQkY4NzY5NiI6eyJo
+	YXNOb3RjaCI6ZmFsc2UsIm5hbWUiOiJMaXZpbmcgUm9vbSAoQWlyUGxheSkifSwiMTI0
+	RUI2MDQtRTVBNC00OTkyLTk3NTItNTAxNDEwQUQ1ODVGIjp7Imhhc05vdGNoIjpmYWxz
+	ZSwibmFtZSI6IkxHIEhEUiA0SyJ9fQ==
 	</data>
 	<key>LastSettingsPane</key>
 	<string>Displays</string>
@@ -3428,6 +3433,8 @@
 	</data>
 	<key>MenuBarConcealBundleIDMap</key>
 	<dict>
+		<key>app.monitorcontrol.MonitorControl:Item-0</key>
+		<string>app.monitorcontrol.MonitorControl</string>
 		<key>app.supabit.supacode:Item</key>
 		<string>app.supabit.supacode</string>
 		<key>app.supabit.supacode:Supacode</key>
@@ -3490,6 +3497,8 @@
 		<string>com.superlogical.rex</string>
 		<key>com.tinyspeck.slackmacgap:Item-0</key>
 		<string>com.tinyspeck.slackmacgap</string>
+		<key>com.vocamac.app:VocaMac</key>
+		<string>com.vocamac.app</string>
 		<key>eu.exelban.Stats:Item-0</key>
 		<string>eu.exelban.Stats</string>
 		<key>eu.exelban.Stats:Item-1</key>
@@ -3511,87 +3520,92 @@
 	</dict>
 	<key>MenuBarConcealSnapshots</key>
 	<data>
-	eyJjb20uanVtcGNsb3VkLmpjYWdlbnQtdHJheTpKdW1wQ2xvdWQgVXNlciBBcHAiOnsi
-	dGFnIjp7Im5hbWVzcGFjZSI6eyJzdHJpbmciOnsiXzAiOiJjb20uanVtcGNsb3VkLmpj
-	YWdlbnQtdHJheSJ9fSwidGl0bGUiOiJKdW1wQ2xvdWQgVXNlciBBcHAiLCJ3aW5kb3dJ
-	RCI6MzEwMTExNDkyMSwiaW5zdGFuY2VJbmRleCI6MH0sIndpbmRvd0lEIjozMTAxMTE0
-	OTIxLCJ0aXRsZSI6Ikp1bXBDbG91ZCBVc2VyIEFwcCIsImlzT25TY3JlZW4iOnRydWUs
-	ImJvdW5kcyI6W1s5NTYsNC41XSxbMjQsMjRdXX0sIm9yZy5kbWFyY290dGUuRWFzeS1N
-	b3ZlLVJlc2l6ZTpJdGVtLTAiOnsidGFnIjp7InRpdGxlIjoiSXRlbS0wIiwiaW5zdGFu
-	Y2VJbmRleCI6MCwibmFtZXNwYWNlIjp7InN0cmluZyI6eyJfMCI6Im9yZy5kbWFyY290
-	dGUuRWFzeS1Nb3ZlLVJlc2l6ZSJ9fSwid2luZG93SUQiOjI4NDQyODE2Njd9LCJ3aW5k
-	b3dJRCI6Mjg0NDI4MTY2NywidGl0bGUiOiJJdGVtLTAiLCJpc09uU2NyZWVuIjp0cnVl
-	LCJib3VuZHMiOltbMTA1Miw0LjVdLFsyMCwyNF1dfSwiY29tLmxvZ2kuZ2h1YjpJdGVt
-	LTAiOnsid2luZG93SUQiOjQwMzIzODE5MjksImJvdW5kcyI6W1sxMDkxLDQuNV0sWzIw
-	LDI0XV0sInRhZyI6eyJ3aW5kb3dJRCI6NDAzMjM4MTkyOSwidGl0bGUiOiJJdGVtLTAi
-	LCJpbnN0YW5jZUluZGV4IjowLCJuYW1lc3BhY2UiOnsic3RyaW5nIjp7Il8wIjoiY29t
-	LmxvZ2kuZ2h1YiJ9fX0sInRpdGxlIjoiSXRlbS0wIiwiaXNPblNjcmVlbiI6dHJ1ZX0s
-	ImNvbS50aW55c3BlY2suc2xhY2ttYWNnYXA6SXRlbS0wIjp7InRhZyI6eyJ3aW5kb3dJ
-	RCI6Mzg1MTE0OTQwOSwiaW5zdGFuY2VJbmRleCI6MCwidGl0bGUiOiJJdGVtLTAiLCJu
-	YW1lc3BhY2UiOnsic3RyaW5nIjp7Il8wIjoiY29tLnRpbnlzcGVjay5zbGFja21hY2dh
-	cCJ9fX0sIndpbmRvd0lEIjozODUxMTQ5NDA5LCJ0aXRsZSI6Ikl0ZW0tMCIsImlzT25T
-	Y3JlZW4iOnRydWUsImJvdW5kcyI6W1syNjkyLDJdLFsyMCwyNF1dfSwiY29tLmhuYy5E
-	aXNjb3JkOkl0ZW0tMCI6eyJ3aW5kb3dJRCI6Mzg0Njk4Njc2MSwiYm91bmRzIjpbWzI1
-	NTQsMl0sWzI2LDI0XV0sInRhZyI6eyJuYW1lc3BhY2UiOnsic3RyaW5nIjp7Il8wIjoi
-	Y29tLmhuYy5EaXNjb3JkIn19LCJ0aXRsZSI6Ikl0ZW0tMCIsIndpbmRvd0lEIjozODQ2
-	OTg2NzYxLCJpbnN0YW5jZUluZGV4IjowfSwidGl0bGUiOiJJdGVtLTAiLCJpc09uU2Ny
-	ZWVuIjp0cnVlfSwiZXUuZXhlbGJhbi5TdGF0czpJdGVtLTEiOnsidGl0bGUiOiJJdGVt
-	LTEiLCJ3aW5kb3dJRCI6MjM4NTEwNjQ0MiwiYm91bmRzIjpbWzEwNjMsNC41XSxbNTcs
-	MjRdXSwiaXNPblNjcmVlbiI6dHJ1ZSwidGFnIjp7Imluc3RhbmNlSW5kZXgiOjAsIndp
-	bmRvd0lEIjoyMzg1MTA2NDQyLCJ0aXRsZSI6Ikl0ZW0tMSIsIm5hbWVzcGFjZSI6eyJz
-	dHJpbmciOnsiXzAiOiJldS5leGVsYmFuLlN0YXRzIn19fX0sImV1LmV4ZWxiYW4uU3Rh
-	dHM6SXRlbS0wIjp7InRhZyI6eyJ0aXRsZSI6Ikl0ZW0tMCIsIndpbmRvd0lEIjo0MTI2
-	NDQzMjgxLCJuYW1lc3BhY2UiOnsic3RyaW5nIjp7Il8wIjoiZXUuZXhlbGJhbi5TdGF0
-	cyJ9fSwiaW5zdGFuY2VJbmRleCI6MH0sInRpdGxlIjoiSXRlbS0wIiwiYm91bmRzIjpb
-	WzEyNDYsNC41XSxbNDAsMjRdXSwid2luZG93SUQiOjQxMjY0NDMyODEsImlzT25TY3Jl
-	ZW4iOnRydWV9LCJjb20uYml0d2FyZGVuLmRlc2t0b3A6SXRlbS0wIjp7InRhZyI6eyJu
-	YW1lc3BhY2UiOnsic3RyaW5nIjp7Il8wIjoiY29tLmJpdHdhcmRlbi5kZXNrdG9wIn19
-	LCJ3aW5kb3dJRCI6NDAzNDM3MjM1NCwiaW5zdGFuY2VJbmRleCI6MCwidGl0bGUiOiJJ
-	dGVtLTAifSwidGl0bGUiOiJJdGVtLTAiLCJib3VuZHMiOltbMjU4NSwyXSxbMjAsMjRd
-	XSwid2luZG93SUQiOjQwMzQzNzIzNTQsImlzT25TY3JlZW4iOnRydWV9LCJjb20uc2Vu
-	dGluZWxvbmUuU2VudGluZWxBZ2VudDpJdGVtLTAiOnsidGFnIjp7Imluc3RhbmNlSW5k
-	ZXgiOjAsIndpbmRvd0lEIjozMTIzMDc2NDM5LCJ0aXRsZSI6Ikl0ZW0tMCIsIm5hbWVz
-	cGFjZSI6eyJzdHJpbmciOnsiXzAiOiJjb20uc2VudGluZWxvbmUuU2VudGluZWxBZ2Vu
-	dCJ9fX0sIndpbmRvd0lEIjozMTIzMDc2NDM5LCJ0aXRsZSI6Ikl0ZW0tMCIsImlzT25T
-	Y3JlZW4iOnRydWUsImJvdW5kcyI6W1sxMDExLDRdLFsyNCwyNV1dfSwiY29tLmVsZWN0
-	cm9uLmRvY2tlcmRlc2t0b3A6SXRlbS0wIjp7InRhZyI6eyJ3aW5kb3dJRCI6MzYwMDUx
-	MzQzMCwibmFtZXNwYWNlIjp7InN0cmluZyI6eyJfMCI6ImNvbS5lbGVjdHJvbi5kb2Nr
-	ZXJkZXNrdG9wIn19LCJ0aXRsZSI6Ikl0ZW0tMCIsImluc3RhbmNlSW5kZXgiOjB9LCJ3
-	aW5kb3dJRCI6MzYwMDUxMzQzMCwidGl0bGUiOiJJdGVtLTAiLCJpc09uU2NyZWVuIjp0
-	cnVlLCJib3VuZHMiOltbOTc5LDQuNV0sWzMzLDI0XV19LCJjb20uc3VwZXJsb2dpY2Fs
-	LnJleDpSZXggaXMgd29ya2luZyI6eyJ0YWciOnsibmFtZXNwYWNlIjp7InN0cmluZyI6
-	eyJfMCI6ImNvbS5zdXBlcmxvZ2ljYWwucmV4In19LCJpbnN0YW5jZUluZGV4IjowLCJ0
-	aXRsZSI6IlJleCBpcyB3b3JraW5nIiwid2luZG93SUQiOjM3Mjg0MzE4MzF9LCJ3aW5k
-	b3dJRCI6MzcyODQzMTgzMSwidGl0bGUiOiJSZXggaXMgd29ya2luZyIsImlzT25TY3Jl
-	ZW4iOnRydWUsImJvdW5kcyI6W1swLDk3MF0sWzI0LDI0XV19LCJldS5leGVsYmFuLlN0
-	YXRzOkl0ZW0tNCI6eyJ3aW5kb3dJRCI6Mjk3NjM3NDc5NywiYm91bmRzIjpbWzExMjAs
-	NC41XSxbNDIsMjRdXSwidGFnIjp7IndpbmRvd0lEIjoyOTc2Mzc0Nzk3LCJuYW1lc3Bh
-	Y2UiOnsic3RyaW5nIjp7Il8wIjoiZXUuZXhlbGJhbi5TdGF0cyJ9fSwidGl0bGUiOiJJ
-	dGVtLTQiLCJpbnN0YW5jZUluZGV4IjowfSwidGl0bGUiOiJJdGVtLTQiLCJpc09uU2Ny
-	ZWVuIjp0cnVlfSwiY29tLjFwYXNzd29yZC4xcGFzc3dvcmQ6SXRlbS0wIjp7InRhZyI6
-	eyJ3aW5kb3dJRCI6MjU3NDk2NDMzMiwidGl0bGUiOiJJdGVtLTAiLCJpbnN0YW5jZUlu
-	ZGV4IjowLCJuYW1lc3BhY2UiOnsic3RyaW5nIjp7Il8wIjoiY29tLjFwYXNzd29yZC4x
-	cGFzc3dvcmQifX19LCJ3aW5kb3dJRCI6MjU3NDk2NDMzMiwidGl0bGUiOiJJdGVtLTAi
-	LCJpc09uU2NyZWVuIjp0cnVlLCJib3VuZHMiOltbMTEwOSw0LjVdLFsyMCwyNF1dfSwi
-	ZXUuZXhlbGJhbi5TdGF0czpJdGVtLTMiOnsidGFnIjp7InRpdGxlIjoiSXRlbS0zIiwi
-	d2luZG93SUQiOjM1NjU5Nzg3MTYsIm5hbWVzcGFjZSI6eyJzdHJpbmciOnsiXzAiOiJl
-	dS5leGVsYmFuLlN0YXRzIn19LCJpbnN0YW5jZUluZGV4IjowfSwidGl0bGUiOiJJdGVt
-	LTMiLCJib3VuZHMiOltbMTE2Miw0LjVdLFs0NiwyNF1dLCJ3aW5kb3dJRCI6MzU2NTk3
-	ODcxNiwiaXNPblNjcmVlbiI6dHJ1ZX0sImV1LmV4ZWxiYW4uU3RhdHM6SXRlbS0yIjp7
-	IndpbmRvd0lEIjozNDA2MTUzOTQ3LCJib3VuZHMiOltbMTAyNCw0LjVdLFszOSwyNF1d
-	LCJ0YWciOnsidGl0bGUiOiJJdGVtLTIiLCJ3aW5kb3dJRCI6MzQwNjE1Mzk0NywibmFt
-	ZXNwYWNlIjp7InN0cmluZyI6eyJfMCI6ImV1LmV4ZWxiYW4uU3RhdHMifX0sImluc3Rh
-	bmNlSW5kZXgiOjB9LCJ0aXRsZSI6Ikl0ZW0tMiIsImlzT25TY3JlZW4iOnRydWV9LCJH
-	YW1lUG9saWN5QWdlbnQ6Um9ja2V0LCBmaWxsZWQiOnsid2luZG93SUQiOjIyNDE4MDA0
-	MzAsImJvdW5kcyI6W1sxNjAyLDMuNV0sWzIxLDI0XV0sInRhZyI6eyJpbnN0YW5jZUlu
-	ZGV4IjowLCJ0aXRsZSI6IlJvY2tldCwgZmlsbGVkIiwibmFtZXNwYWNlIjp7InN0cmlu
-	ZyI6eyJfMCI6IkdhbWVQb2xpY3lBZ2VudCJ9fSwid2luZG93SUQiOjIyNDE4MDA0MzB9
-	LCJ0aXRsZSI6IlJvY2tldCwgZmlsbGVkIiwiaXNPblNjcmVlbiI6dHJ1ZX0sImNvbS5r
-	bm9sbHNvZnQuUmVjdGFuZ2xlOkl0ZW0tMCI6eyJ0YWciOnsid2luZG93SUQiOjIzMDAy
-	NTYyMzcsImluc3RhbmNlSW5kZXgiOjAsInRpdGxlIjoiSXRlbS0wIiwibmFtZXNwYWNl
-	Ijp7InN0cmluZyI6eyJfMCI6ImNvbS5rbm9sbHNvZnQuUmVjdGFuZ2xlIn19fSwid2lu
-	ZG93SUQiOjIzMDAyNTYyMzcsInRpdGxlIjoiSXRlbS0wIiwiaXNPblNjcmVlbiI6dHJ1
-	ZSwiYm91bmRzIjpbWzEwNzAsNC41XSxbMjYsMjRdXX19
+	eyJjb20uMXBhc3N3b3JkLjFwYXNzd29yZDpJdGVtLTAiOnsiYm91bmRzIjpbWzMxMDcs
+	My41XSxbMjAsMjRdXSwiaXNPblNjcmVlbiI6dHJ1ZSwidGFnIjp7Imluc3RhbmNlSW5k
+	ZXgiOjAsIm5hbWVzcGFjZSI6eyJzdHJpbmciOnsiXzAiOiJjb20uMXBhc3N3b3JkLjFw
+	YXNzd29yZCJ9fSwidGl0bGUiOiJJdGVtLTAiLCJ3aW5kb3dJRCI6MjU3NDk2NDMzMn0s
+	InRpdGxlIjoiSXRlbS0wIiwid2luZG93SUQiOjI1NzQ5NjQzMzJ9LCJHYW1lUG9saWN5
+	QWdlbnQ6Um9ja2V0LCBmaWxsZWQiOnsid2luZG93SUQiOjIyNDE4MDA0MzAsInRpdGxl
+	IjoiUm9ja2V0LCBmaWxsZWQiLCJib3VuZHMiOltbMTYwMiwzLjVdLFsyMSwyNF1dLCJ0
+	YWciOnsidGl0bGUiOiJSb2NrZXQsIGZpbGxlZCIsImluc3RhbmNlSW5kZXgiOjAsIm5h
+	bWVzcGFjZSI6eyJzdHJpbmciOnsiXzAiOiJHYW1lUG9saWN5QWdlbnQifX0sIndpbmRv
+	d0lEIjoyMjQxODAwNDMwfSwiaXNPblNjcmVlbiI6dHJ1ZX0sImNvbS50aW55c3BlY2su
+	c2xhY2ttYWNnYXA6SXRlbS0wIjp7InRpdGxlIjoiSXRlbS0wIiwiaXNPblNjcmVlbiI6
+	dHJ1ZSwiYm91bmRzIjpbWzI2OTIsMl0sWzIwLDI0XV0sInRhZyI6eyJ3aW5kb3dJRCI6
+	Mzg1MTE0OTQwOSwiaW5zdGFuY2VJbmRleCI6MCwibmFtZXNwYWNlIjp7InN0cmluZyI6
+	eyJfMCI6ImNvbS50aW55c3BlY2suc2xhY2ttYWNnYXAifX0sInRpdGxlIjoiSXRlbS0w
+	In0sIndpbmRvd0lEIjozODUxMTQ5NDA5fSwiY29tLmp1bXBjbG91ZC5qY2FnZW50LXRy
+	YXk6SnVtcENsb3VkIFVzZXIgQXBwIjp7InRpdGxlIjoiSnVtcENsb3VkIFVzZXIgQXBw
+	IiwiaXNPblNjcmVlbiI6dHJ1ZSwiYm91bmRzIjpbWzMwMTgsMy41XSxbMjQsMjRdXSwi
+	dGFnIjp7Imluc3RhbmNlSW5kZXgiOjAsInRpdGxlIjoiSnVtcENsb3VkIFVzZXIgQXBw
+	Iiwid2luZG93SUQiOjMxMDExMTQ5MjEsIm5hbWVzcGFjZSI6eyJzdHJpbmciOnsiXzAi
+	OiJjb20uanVtcGNsb3VkLmpjYWdlbnQtdHJheSJ9fX0sIndpbmRvd0lEIjozMTAxMTE0
+	OTIxfSwiZXUuZXhlbGJhbi5TdGF0czpJdGVtLTMiOnsidGl0bGUiOiJJdGVtLTMiLCJp
+	c09uU2NyZWVuIjp0cnVlLCJ3aW5kb3dJRCI6MzU2NTk3ODcxNiwiYm91bmRzIjpbWzM1
+	MzYsMy41XSxbNDYsMjRdXSwidGFnIjp7IndpbmRvd0lEIjozNTY1OTc4NzE2LCJpbnN0
+	YW5jZUluZGV4IjowLCJuYW1lc3BhY2UiOnsic3RyaW5nIjp7Il8wIjoiZXUuZXhlbGJh
+	bi5TdGF0cyJ9fSwidGl0bGUiOiJJdGVtLTMifX0sImNvbS5zdXBlcmxvZ2ljYWwucmV4
+	OlJleCBpcyB3b3JraW5nIjp7ImJvdW5kcyI6W1swLDk3MF0sWzI0LDI0XV0sImlzT25T
+	Y3JlZW4iOnRydWUsInRhZyI6eyJpbnN0YW5jZUluZGV4IjowLCJuYW1lc3BhY2UiOnsi
+	c3RyaW5nIjp7Il8wIjoiY29tLnN1cGVybG9naWNhbC5yZXgifX0sInRpdGxlIjoiUmV4
+	IGlzIHdvcmtpbmciLCJ3aW5kb3dJRCI6MzcyODQzMTgzMX0sInRpdGxlIjoiUmV4IGlz
+	IHdvcmtpbmciLCJ3aW5kb3dJRCI6MzcyODQzMTgzMX0sImNvbS5rbm9sbHNvZnQuUmVj
+	dGFuZ2xlOkl0ZW0tMCI6eyJ0aXRsZSI6Ikl0ZW0tMCIsImlzT25TY3JlZW4iOnRydWUs
+	ImJvdW5kcyI6W1szMDgzLDMuNV0sWzI2LDI0XV0sInRhZyI6eyJ3aW5kb3dJRCI6MjMw
+	MDI1NjIzNywidGl0bGUiOiJJdGVtLTAiLCJpbnN0YW5jZUluZGV4IjowLCJuYW1lc3Bh
+	Y2UiOnsic3RyaW5nIjp7Il8wIjoiY29tLmtub2xsc29mdC5SZWN0YW5nbGUifX19LCJ3
+	aW5kb3dJRCI6MjMwMDI1NjIzN30sImNvbS5zZW50aW5lbG9uZS5TZW50aW5lbEFnZW50
+	Okl0ZW0tMCI6eyJ0aXRsZSI6Ikl0ZW0tMCIsImlzT25TY3JlZW4iOnRydWUsImJvdW5k
+	cyI6W1szMDQyLDNdLFsyNCwyNV1dLCJ0YWciOnsidGl0bGUiOiJJdGVtLTAiLCJ3aW5k
+	b3dJRCI6MzEyMzA3NjQzOSwibmFtZXNwYWNlIjp7InN0cmluZyI6eyJfMCI6ImNvbS5z
+	ZW50aW5lbG9uZS5TZW50aW5lbEFnZW50In19LCJpbnN0YW5jZUluZGV4IjowfSwid2lu
+	ZG93SUQiOjMxMjMwNzY0Mzl9LCJjb20uYml0d2FyZGVuLmRlc2t0b3A6SXRlbS0wIjp7
+	InRpdGxlIjoiSXRlbS0wIiwiaXNPblNjcmVlbiI6dHJ1ZSwiYm91bmRzIjpbWzI1ODUs
+	Ml0sWzIwLDI0XV0sInRhZyI6eyJ0aXRsZSI6Ikl0ZW0tMCIsIndpbmRvd0lEIjo0MDM0
+	MzcyMzU0LCJuYW1lc3BhY2UiOnsic3RyaW5nIjp7Il8wIjoiY29tLmJpdHdhcmRlbi5k
+	ZXNrdG9wIn19LCJpbnN0YW5jZUluZGV4IjowfSwid2luZG93SUQiOjQwMzQzNzIzNTR9
+	LCJvcmcuZG1hcmNvdHRlLkVhc3ktTW92ZS1SZXNpemU6SXRlbS0wIjp7InRpdGxlIjoi
+	SXRlbS0wIiwiaXNPblNjcmVlbiI6dHJ1ZSwid2luZG93SUQiOjI4NDQyODE2NjcsImJv
+	dW5kcyI6W1szMDY1LDMuNV0sWzIwLDI0XV0sInRhZyI6eyJ3aW5kb3dJRCI6Mjg0NDI4
+	MTY2NywiaW5zdGFuY2VJbmRleCI6MCwidGl0bGUiOiJJdGVtLTAiLCJuYW1lc3BhY2Ui
+	Onsic3RyaW5nIjp7Il8wIjoib3JnLmRtYXJjb3R0ZS5FYXN5LU1vdmUtUmVzaXplIn19
+	fX0sImNvbS5sb2dpLmdodWI6SXRlbS0wIjp7IndpbmRvd0lEIjo0MDMyMzgxOTI5LCJ0
+	aXRsZSI6Ikl0ZW0tMCIsImJvdW5kcyI6W1sxMDkxLDQuNV0sWzIwLDI0XV0sInRhZyI6
+	eyJ0aXRsZSI6Ikl0ZW0tMCIsIm5hbWVzcGFjZSI6eyJzdHJpbmciOnsiXzAiOiJjb20u
+	bG9naS5naHViIn19LCJpbnN0YW5jZUluZGV4IjowLCJ3aW5kb3dJRCI6NDAzMjM4MTky
+	OX0sImlzT25TY3JlZW4iOnRydWV9LCJjb20uaG5jLkRpc2NvcmQ6SXRlbS0wIjp7InRp
+	dGxlIjoiSXRlbS0wIiwiaXNPblNjcmVlbiI6dHJ1ZSwiYm91bmRzIjpbWzI1NTQsMl0s
+	WzI2LDI0XV0sInRhZyI6eyJ3aW5kb3dJRCI6Mzg0Njk4Njc2MSwidGl0bGUiOiJJdGVt
+	LTAiLCJpbnN0YW5jZUluZGV4IjowLCJuYW1lc3BhY2UiOnsic3RyaW5nIjp7Il8wIjoi
+	Y29tLmhuYy5EaXNjb3JkIn19fSwid2luZG93SUQiOjM4NDY5ODY3NjF9LCJldS5leGVs
+	YmFuLlN0YXRzOkl0ZW0tNCI6eyJ0aXRsZSI6Ikl0ZW0tNCIsImlzT25TY3JlZW4iOnRy
+	dWUsImJvdW5kcyI6W1szNDM3LDMuNV0sWzQyLDI0XV0sInRhZyI6eyJ0aXRsZSI6Ikl0
+	ZW0tNCIsIm5hbWVzcGFjZSI6eyJzdHJpbmciOnsiXzAiOiJldS5leGVsYmFuLlN0YXRz
+	In19LCJ3aW5kb3dJRCI6Mjk3NjM3NDc5NywiaW5zdGFuY2VJbmRleCI6MH0sIndpbmRv
+	d0lEIjoyOTc2Mzc0Nzk3fSwiZXUuZXhlbGJhbi5TdGF0czpJdGVtLTEiOnsidGl0bGUi
+	OiJJdGVtLTEiLCJpc09uU2NyZWVuIjp0cnVlLCJ3aW5kb3dJRCI6MjM4NTEwNjQ0Miwi
+	Ym91bmRzIjpbWzM0NzksMy41XSxbNTcsMjRdXSwidGFnIjp7InRpdGxlIjoiSXRlbS0x
+	IiwibmFtZXNwYWNlIjp7InN0cmluZyI6eyJfMCI6ImV1LmV4ZWxiYW4uU3RhdHMifX0s
+	IndpbmRvd0lEIjoyMzg1MTA2NDQyLCJpbnN0YW5jZUluZGV4IjowfX0sImV1LmV4ZWxi
+	YW4uU3RhdHM6SXRlbS0wIjp7InRpdGxlIjoiSXRlbS0wIiwiaXNPblNjcmVlbiI6dHJ1
+	ZSwiYm91bmRzIjpbWzMzOTcsMy41XSxbNDAsMjRdXSwidGFnIjp7IndpbmRvd0lEIjo0
+	MTI2NDQzMjgxLCJuYW1lc3BhY2UiOnsic3RyaW5nIjp7Il8wIjoiZXUuZXhlbGJhbi5T
+	dGF0cyJ9fSwidGl0bGUiOiJJdGVtLTAiLCJpbnN0YW5jZUluZGV4IjowfSwid2luZG93
+	SUQiOjQxMjY0NDMyODF9LCJhcHAubW9uaXRvcmNvbnRyb2wuTW9uaXRvckNvbnRyb2w6
+	SXRlbS0wIjp7InRpdGxlIjoiSXRlbS0wIiwiaXNPblNjcmVlbiI6dHJ1ZSwid2luZG93
+	SUQiOjQxMDE4MzE1NjQsImJvdW5kcyI6W1szMTI1LDMuNV0sWzI0LDI0XV0sInRhZyI6
+	eyJ0aXRsZSI6Ikl0ZW0tMCIsIm5hbWVzcGFjZSI6eyJzdHJpbmciOnsiXzAiOiJhcHAu
+	bW9uaXRvcmNvbnRyb2wuTW9uaXRvckNvbnRyb2wifX0sImluc3RhbmNlSW5kZXgiOjAs
+	IndpbmRvd0lEIjo0MTAxODMxNTY0fX0sImV1LmV4ZWxiYW4uU3RhdHM6SXRlbS0yIjp7
+	InRpdGxlIjoiSXRlbS0yIiwiaXNPblNjcmVlbiI6dHJ1ZSwid2luZG93SUQiOjM0MDYx
+	NTM5NDcsImJvdW5kcyI6W1szNTgyLDMuNV0sWzMxLDI0XV0sInRhZyI6eyJuYW1lc3Bh
+	Y2UiOnsic3RyaW5nIjp7Il8wIjoiZXUuZXhlbGJhbi5TdGF0cyJ9fSwiaW5zdGFuY2VJ
+	bmRleCI6MCwid2luZG93SUQiOjM0MDYxNTM5NDcsInRpdGxlIjoiSXRlbS0yIn19LCJj
+	b20uZWxlY3Ryb24uZG9ja2VyZGVza3RvcDpJdGVtLTAiOnsid2luZG93SUQiOjM2MDA1
+	MTM0MzAsInRpdGxlIjoiSXRlbS0wIiwiYm91bmRzIjpbWzk3OSw0LjVdLFszMywyNF1d
+	LCJ0YWciOnsibmFtZXNwYWNlIjp7InN0cmluZyI6eyJfMCI6ImNvbS5lbGVjdHJvbi5k
+	b2NrZXJkZXNrdG9wIn19LCJ0aXRsZSI6Ikl0ZW0tMCIsImluc3RhbmNlSW5kZXgiOjAs
+	IndpbmRvd0lEIjozNjAwNTEzNDMwfSwiaXNPblNjcmVlbiI6dHJ1ZX19
 	</data>
 	<key>MenuBarFailureLedgerVersion</key>
 	<string>116</string>
@@ -3599,6 +3613,8 @@
 	<dict/>
 	<key>MenuBarItemManager.expectedMenuBarHosts</key>
 	<dict>
+		<key>app.monitorcontrol.MonitorControl</key>
+		<integer>0</integer>
 		<key>app.supabit.supacode</key>
 		<integer>0</integer>
 		<key>com.1password.1password</key>
@@ -3623,6 +3639,8 @@
 		<integer>0</integer>
 		<key>com.tinyspeck.slackmacgap</key>
 		<integer>0</integer>
+		<key>com.vocamac.app</key>
+		<integer>0</integer>
 		<key>eu.exelban.Stats</key>
 		<integer>0</integer>
 		<key>io.tailscale.ipn.macos</key>
@@ -3636,52 +3654,54 @@
 	</dict>
 	<key>MenuBarItemManager.knownItemIdentifiers</key>
 	<array>
-		<string>io.tailscale.ipn.macos:Item-0</string>
-		<string>com.apple.MenuBarAgent:com.apple.menuextra.audiovideo</string>
-		<string>com.stonerl.Thaw:Thaw.ControlItem.Hidden</string>
-		<string>com.apple.MenuBarAgent:com.apple.menuextra.screen-mirroring</string>
-		<string>eu.exelban.Stats:CPU_line_chart</string>
-		<string>com.apple.MenuBarAgent:com.apple.menuextra.clock</string>
 		<string>com.logi.ghub:Item-0</string>
-		<string>com.1password.1password:bb3cc23c-6950-4e96-8b40-850e09f46934</string>
-		<string>org.dmarcotte.Easy-Move-Resize:Item-0</string>
-		<string>ru.keepcoder.Telegram:Item-0</string>
-		<string>com.tinyspeck.slackmacgap:Item-0</string>
-		<string>com.apple.controlcenter:ScreenMirroring</string>
-		<string>eu.exelban.Stats:Item-1</string>
-		<string>com.knollsoft.Rectangle:Item-0</string>
-		<string>com.apple.MenuBarAgent:com.apple.menuextra.controlcenter</string>
-		<string>app.supabit.supacode:Item</string>
-		<string>eu.exelban.Stats:Network_speed</string>
-		<string>com.superlogical.rex:Rex is working</string>
-		<string>com.apple.MenuBarAgent:com.apple.menuextra.wifi</string>
-		<string>com.apple.MenuBarAgent:com.apple.menuextra.sound</string>
-		<string>com.apple.controlcenter:WiFi</string>
-		<string>GamePolicyAgent:Rocket, filled</string>
-		<string>eu.exelban.Stats:Item-4</string>
-		<string>com.1password.1password:Item-0</string>
-		<string>eu.exelban.Stats:RAM</string>
-		<string>com.superlogical.rex:Rex server running</string>
-		<string>com.jumpcloud.jcagent-tray:JumpCloud User App</string>
-		<string>com.electron.dockerdesktop:Item-0</string>
-		<string>eu.exelban.Stats:Item-0</string>
-		<string>com.apple.controlcenter:Sound</string>
-		<string>eu.exelban.Stats:Item-2</string>
 		<string>com.sindresorhus.UTC-Time:Item</string>
-		<string>eu.exelban.Stats:Item-3</string>
+		<string>org.dmarcotte.Easy-Move-Resize:Item-0</string>
+		<string>com.tinyspeck.slackmacgap:Item-0</string>
+		<string>com.microsoft.Headlamp:Item-0</string>
+		<string>ru.keepcoder.Telegram:Item-0</string>
+		<string>eu.exelban.Stats:Sensors_sensors</string>
+		<string>com.apple.controlcenter:WiFi</string>
 		<string>com.bitwarden.desktop:Item-0</string>
 		<string>com.hnc.Discord:Item-0</string>
-		<string>com.sentinelone.SentinelAgent:Item-0</string>
-		<string>com.jumpcloud.jcagent-tray:Item-0</string>
-		<string>com.microsoft.Headlamp:Item-0</string>
-		<string>eu.exelban.Stats:Battery_battery</string>
-		<string>com.apple.controlcenter:BentoBox-0</string>
-		<string>net.domzilla.caffeine:Item-0</string>
-		<string>com.apple.controlcenter:Clock</string>
-		<string>com.hnc.Discord:699e423d-73da-42ba-b94e-881ff8672467</string>
+		<string>com.apple.MenuBarAgent:com.apple.menuextra.audiovideo</string>
+		<string>app.monitorcontrol.MonitorControl:Item-0</string>
 		<string>com.stonerl.Thaw:Thaw.ControlItem.Visible</string>
-		<string>eu.exelban.Stats:Sensors_sensors</string>
+		<string>eu.exelban.Stats:RAM</string>
+		<string>com.1password.1password:Item-0</string>
+		<string>com.apple.controlcenter:BentoBox-0</string>
+		<string>eu.exelban.Stats:Item-3</string>
+		<string>app.supabit.supacode:Item</string>
+		<string>com.apple.MenuBarAgent:com.apple.menuextra.screen-mirroring</string>
+		<string>com.stonerl.Thaw:Thaw.ControlItem.Hidden</string>
+		<string>com.apple.MenuBarAgent:com.apple.menuextra.clock</string>
+		<string>com.apple.controlcenter:Sound</string>
+		<string>com.superlogical.rex:Rex is working</string>
+		<string>com.vocamac.app:VocaMac</string>
+		<string>com.sentinelone.SentinelAgent:Item-0</string>
+		<string>eu.exelban.Stats:Battery_battery</string>
+		<string>com.apple.MenuBarAgent:com.apple.menuextra.sound</string>
+		<string>com.knollsoft.Rectangle:Item-0</string>
+		<string>eu.exelban.Stats:Item-0</string>
+		<string>eu.exelban.Stats:Item-1</string>
+		<string>eu.exelban.Stats:CPU_line_chart</string>
+		<string>io.tailscale.ipn.macos:Item-0</string>
+		<string>com.electron.dockerdesktop:Item-0</string>
+		<string>net.domzilla.caffeine:Item-0</string>
+		<string>com.jumpcloud.jcagent-tray:JumpCloud User App</string>
+		<string>com.hnc.Discord:699e423d-73da-42ba-b94e-881ff8672467</string>
+		<string>com.apple.controlcenter:ScreenMirroring</string>
+		<string>com.apple.controlcenter:Clock</string>
 		<string>com.apple.controlcenter:AudioVideoModule</string>
+		<string>com.superlogical.rex:Rex server running</string>
+		<string>GamePolicyAgent:Rocket, filled</string>
+		<string>eu.exelban.Stats:Item-2</string>
+		<string>eu.exelban.Stats:Item-4</string>
+		<string>com.apple.MenuBarAgent:com.apple.menuextra.controlcenter</string>
+		<string>com.jumpcloud.jcagent-tray:Item-0</string>
+		<string>eu.exelban.Stats:Network_speed</string>
+		<string>com.apple.MenuBarAgent:com.apple.menuextra.wifi</string>
+		<string>com.1password.1password:bb3cc23c-6950-4e96-8b40-850e09f46934</string>
 	</array>
 	<key>MenuBarItemManager.learnedOpenMethods</key>
 	<dict>
@@ -3741,6 +3761,7 @@
 			<string>eu.exelban.Stats:Item-4</string>
 			<string>eu.exelban.Stats:Item-3</string>
 			<string>eu.exelban.Stats:Item-0</string>
+			<string>app.monitorcontrol.MonitorControl:Item-0</string>
 		</array>
 		<key>visible</key>
 		<array>
@@ -3881,15 +3902,15 @@
 	</data>
 	<key>MenuBarLayoutTableBookmark</key>
 	<data>
-	Ym9va7wDAAAAAAUQQAAAAHSHH/Jbw4YC5ZrCRt8CeDetzsSBi+HMFnyYBAzZDMRTAAAA
+	Ym9va7wDAAAAAAUQQAAAABDaPrcU8chNNcM/Eo8BHSvpEzC8BcPy0uh4aUx2g2R3AAAA
 	AAAAAAAAAAAAAgAAAJwCAAAEAAAAAwMAAAAIACgFAAAAAQEAAFVzZXJzAAAABAAAAAEB
 	AABmcmVkBwAAAAEBAABMaWJyYXJ5ABAAAAABAQAAR3JvdXAgQ29udGFpbmVycxEAAAAB
 	AQAAY29tLmFwcGxlLk1lbnVCYXIAAAALAAAAAQEAAFByZWZlcmVuY2VzABcAAAABAQAA
 	Y29tLmFwcGxlLk1lbnVCYXIucGxpc3QAIAAAAAEGAAAQAAAAIAAAACwAAAA8AAAAVAAA
 	ACwAAABwAAAAhAAAAAgAAAAEAwAAED4AAAAAAAAIAAAABAMAAH0BBAAAAAAACAAAAAQD
 	AACEAQQAAAAAAAgAAAAEAwAAgwQEAAAAAAAIAAAABAMAAIDV5w8AAAAACAAAAAQDAACD
-	1ecPAAAAAAgAAAAEAwAAhtXnDwAAAAAIAAAABAMAALpUMxIAAAAAIAAAAAEGAADMAAAA
-	3AAAAOwAAAD8AAAADAEAABwBAAAsAQAAPAEAAAgAAAAABAAAQchV0Zk3bOEYAAAAAQIA
+	1ecPAAAAAAgAAAAEAwAAhtXnDwAAAAAIAAAABAMAAMaSCBQAAAAAIAAAAAEGAADMAAAA
+	3AAAAOwAAAD8AAAADAEAABwBAAAsAQAAPAEAAAgAAAAABAAAQchkWRV4XmsYAAAAAQIA
 	AAEAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAgAAAAEAwAABgAAAAAAAAAEAAAAAwMAAPUB
 	AAAIAAAAAQkAAGZpbGU6Ly8vDAAAAAEBAABNYWNpbnRvc2ggSEQIAAAABAMAAACQgpbn
 	AAAACAAAAAAEAABByE7NwYAAACQAAAABAQAAMzJCNURCREQtNkVFRi00MUMzLUJEMzAt
@@ -3935,6 +3956,8 @@
 	</array>
 	<key>NSStatusItem Visible Thaw.ControlItem.Hidden</key>
 	<true/>
+	<key>NSStatusItem Visible Thaw.ControlItem.Visible</key>
+	<true/>
 	<key>NSStatusItem VisibleCC Item-0</key>
 	<false/>
 	<key>NSStatusItem VisibleCC Thaw.ControlItem.AlwaysHidden</key>
@@ -3958,7 +3981,7 @@
 	<string>1233 432 1150 652 0 0 3440 1410 </string>
 	<key>NativeAppHidingAppListBookmark</key>
 	<data>
-	Ym9va9QDAAAAAAUQQAAAAFHU29Mv7+zETAZhxRYM+IbeLKhG/i2l4Ge9PbBG/MR1AAAA
+	Ym9va9QDAAAAAAUQQAAAALodatdfI3ANTFb9oQE7G6Y6cA8WG4PWPG5Al1O4HvlxAAAA
 	AAAAAAAAAAAAAgAAALQCAAAEAAAAAwMAAAAIACgFAAAAAQEAAFVzZXJzAAAABAAAAAEB
 	AABmcmVkBwAAAAEBAABMaWJyYXJ5ABAAAAABAQAAR3JvdXAgQ29udGFpbmVycx0AAAAB
 	AQAAZ3JvdXAuY29tLmFwcGxlLmNvbnRyb2xjZW50ZXIAAAALAAAAAQEAAFByZWZlcmVu
@@ -3966,10 +3989,10 @@
 	AAEGAAAQAAAAIAAAACwAAAA8AAAAVAAAACwAAAB8AAAAkAAAAAgAAAAEAwAAED4AAAAA
 	AAAIAAAABAMAAH0BBAAAAAAACAAAAAQDAACEAQQAAAAAAAgAAAAEAwAAgwQEAAAAAAAI
 	AAAABAMAACob5wkAAAAACAAAAAQDAAAsG+cJAAAAAAgAAAAEAwAALxvnCQAAAAAIAAAA
-	BAMAAHolOxEAAAAAIAAAAAEGAADkAAAA9AAAAAQBAAAUAQAAJAEAADQBAABEAQAAVAEA
-	AAgAAAAABAAAQchPtGZSZHEYAAAAAQIAAAEAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAgA
+	BAMAAMUprRQAAAAAIAAAAAEGAADkAAAA9AAAAAQBAAAUAQAAJAEAADQBAABEAQAAVAEA
+	AAgAAAAABAAAQchoSSd4nN0YAAAAAQIAAAEAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAgA
 	AAAEAwAABgAAAAAAAAAEAAAAAwMAAPUBAAAIAAAAAQkAAGZpbGU6Ly8vDAAAAAEBAABN
-	YWNpbnRvc2ggSEQIAAAABAMAAACQgpbnAAAACAAAAAAEAABByEVnuYAAACQAAAABAQAA
+	YWNpbnRvc2ggSEQIAAAABAMAAACQgpbnAAAACAAAAAAEAABByE7NwYAAACQAAAABAQAA
 	MzJCNURCREQtNkVFRi00MUMzLUJEMzAtQ0IzQ0UwOUExNEQ0GAAAAAECAACBAAAAAQAA
 	AO8TAAABAAAAAAAAAAAAAAABAAAAAQEAAC8AAAAAAAAAAQUAAC8AAAABAQAATlNVUkxC
 	b29rbWFya1F1YXJhbnRpbmVNb3VudGVkTmV0d29ya1ZvbHVtZXNLZXkA2AAAAP7///8B
@@ -4039,15 +4062,6 @@
 	</dict>
 	<key>StaleIdentifierMissCountsBuild</key>
 	<string>63</string>
-	<key>StrandedMenuBarItems</key>
-	<dict>
-		<key>com.apple.MenuBarAgent:com.apple.menuextra.sound</key>
-		<real>817744756.65742898</real>
-		<key>com.apple.MenuBarAgent:com.apple.menuextra.wifi</key>
-		<real>817140141.70583797</real>
-		<key>com.sindresorhus.UTC-Time:Item</key>
-		<real>817306738.46129</real>
-	</dict>
 	<key>TooltipDelay</key>
 	<real>0.5</real>
 	<key>UnconfirmedSpacingProfileScope</key>
