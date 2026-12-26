@@ -309,7 +309,8 @@ func watchAgents() {
         let lines = String(decoding: data, as: UTF8.self).split(separator: "\n")
         let hasNews = lines.contains { !$0.contains("\"method\":\"heartbeat\"") }
         DispatchQueue.main.async {
-            if hasNews { agentsChanged = true }
+            // For a few seconds, because the window can be behind the event.
+            if hasNews { readAgentsUntil = Date().addingTimeInterval(6) }
             if data.isEmpty { isWatchingAgents = false }
         }
     }
@@ -412,7 +413,7 @@ var agentCounts: [String: Int]?
 var agentImage = drawAgentCounts(nil)
 var isReadingAgents = false
 var isWatchingAgents = false
-var agentsChanged = true
+var readAgentsUntil = Date.distantPast
 var lastAgentWatch = Date.distantPast
 var lastAgentRead = Date.distantPast
 let discord = DiscordClient()
@@ -507,9 +508,8 @@ func refreshAgents() {
         watchAgents()
     }
     // Every 30 seconds in any case, should an event ever be missing.
-    let isCurrent = isWatchingAgents && !agentsChanged && agentCounts != nil && Date().timeIntervalSince(lastAgentRead) < 30
+    let isCurrent = isWatchingAgents && Date() > readAgentsUntil && agentCounts != nil && Date().timeIntervalSince(lastAgentRead) < 30
     if isCurrent && isHerdrOpen() { return }
-    agentsChanged = false
     lastAgentRead = Date()
     isReadingAgents = true
     DispatchQueue.global().async {

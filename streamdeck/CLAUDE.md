@@ -71,7 +71,8 @@ The timers are at the end of `main.swift`. Costs are in other apps too, so measu
   is running. "Hey Siri" doesn't count as running. Listeners on audio processes miss changes: keep polling.
 - Spotify: every second only volume and position. Title, artist and play state are read for 3 seconds
   after an announcement. Creating an `SBApplication` takes 10 ms, so it is kept while Spotify runs.
-- Herdr: `hc events` only says when to run `herdr-app ls` again, plus every 30 seconds in any case.
+- Herdr: `hc events` only says when to run `herdr-app ls` again: for 6 seconds, because the window can
+  be behind the event, plus every 30 seconds in any case.
   Without `hc events`, it runs every 2 seconds.
 
 ## How I like to work on this
