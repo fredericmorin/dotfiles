@@ -11,33 +11,31 @@ struct SlackBadge: Equatable {
 }
 
 var slackBadge: SlackBadge? // nil when Slack is closed
-var isReadingSlack = false
 
-func parseSlackBadge(_ output: String) -> SlackBadge? {
-    if output.isEmpty { return nil }
-    // The line is missing, or says kCFNULL, when there is no badge.
-    guard let start = output.range(of: "\"StatusLabel\"={ \"label\"=\"") else {
-        return SlackBadge(mentions: 0, hasUnread: false)
-    }
-    let label = output[start.upperBound...].prefix { $0 != "\"" }
+// What "lsappinfo info" reads, without starting a process. Undocumented, so check with that tool if it breaks.
+typealias CreateASN = @convention(c) (CFAllocator?, pid_t) -> Unmanaged<CFTypeRef>?
+typealias CopyAppInfo = @convention(c) (Int32, CFTypeRef, CFArray?) -> Unmanaged<CFDictionary>?
+let createASN = dlsym(UnsafeMutableRawPointer(bitPattern: -2), "_LSASNCreateWithPid").map { unsafeBitCast($0, to: CreateASN.self) }
+let copyAppInfo = dlsym(UnsafeMutableRawPointer(bitPattern: -2), "_LSCopyApplicationInformation").map { unsafeBitCast($0, to: CopyAppInfo.self) }
+
+func readSlackBadge() -> SlackBadge? {
+    let currentSession: Int32 = -2
+    guard let slack = NSRunningApplication.runningApplications(withBundleIdentifier: "com.tinyspeck.slackmacgap").first,
+          let asn = createASN?(nil, slack.processIdentifier)?.takeRetainedValue(),
+          let info = copyAppInfo?(currentSession, asn, ["StatusLabel"] as CFArray)?.takeRetainedValue() as? [String: Any]
+    else { return nil }
+    // Missing or empty when there is no badge.
+    let label = (info["StatusLabel"] as? [String: Any])?["label"] as? String ?? ""
     // "99+" counts as 99.
     return SlackBadge(mentions: Int(label.prefix { $0.isNumber }) ?? 0, hasUnread: !label.isEmpty)
 }
 
 func refreshSlack() {
-    if isReadingSlack || !visibleKeys.values.contains(slackAction) { return }
-    isReadingSlack = true
-    DispatchQueue.global().async {
-        // "-only StatusLabel" leaves the badge out on macOS 27.
-        let output = runTool("/usr/bin/lsappinfo", ["info", "-long", "com.tinyspeck.slackmacgap"])
-        let badge = output.flatMap(parseSlackBadge)
-        DispatchQueue.main.async {
-            isReadingSlack = false
-            if badge == slackBadge { return }
-            slackBadge = badge
-            redraw(slackAction)
-        }
-    }
+    if !visibleKeys.values.contains(slackAction) { return }
+    let badge = readSlackBadge()
+    if badge == slackBadge { return }
+    slackBadge = badge
+    redraw(slackAction)
 }
 
 func drawSlack(_ badge: SlackBadge?) -> String {
