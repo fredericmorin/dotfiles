@@ -119,10 +119,11 @@ func drawImage(width: Int, height: Int, _ draw: () -> Void) -> String {
     return "data:image/png;base64," + png.base64EncodedString()
 }
 
-func drawAppIcon(_ appPath: String, in rect: NSRect) {
+func drawAppIcon(_ appPath: String, in rect: NSRect, operation: NSCompositingOperation = .sourceOver) {
     // Mac app icons have an empty margin of 100/1024 on each side; draw it outside the rect.
     let margin = rect.width * 100 / 824
-    NSWorkspace.shared.icon(forFile: appPath).draw(in: rect.insetBy(dx: -margin, dy: -margin))
+    NSWorkspace.shared.icon(forFile: appPath)
+        .draw(in: rect.insetBy(dx: -margin, dy: -margin), from: .zero, operation: operation, fraction: 1)
 }
 
 // Long text ends in "…". x and y are the middle of the text.
@@ -337,13 +338,28 @@ func readAgentCounts() -> [String: Int]? {
 }
 
 // Draws the Herdr icon with the four counts below it, as a PNG data URI.
+// The icon is red when an agent is blocked, or else blue when one is done.
 func drawAgentCounts(_ counts: [String: Int]?) -> String {
     drawImage(width: 144, height: 144) {
         let size: CGFloat = 144
 
-        drawAppIcon(herdrApp.path, in: NSRect(x: 0, y: 0, width: size, height: size))
+        let key = NSRect(x: 0, y: 0, width: size, height: size)
+        drawAppIcon(herdrApp.path, in: key)
 
         if let counts {
+            var tint: NSColor?
+            if counts["blocked", default: 0] > 0 {
+                tint = NSColor(red: 0xd7 / 255.0, green: 0, blue: 0x15 / 255.0, alpha: 1)
+            } else if counts["done", default: 0] > 0 {
+                tint = NSColor(red: 0, green: 0x6a / 255.0, blue: 1, alpha: 1)
+            }
+            if let tint {
+                tint.setFill()
+                key.fill(using: .multiply)
+                // The fill also covers the transparent corners; cut them out again.
+                drawAppIcon(herdrApp.path, in: key, operation: .destinationIn)
+            }
+
             NSColor(white: 0.05, alpha: 1).setFill()
             NSRect(x: 0, y: 0, width: size, height: 46).fill()
             let columns: [(status: String, color: NSColor)] = [
