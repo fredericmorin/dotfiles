@@ -25,25 +25,37 @@ var volumeBeforeMute: Int?
 var keepVolumeUntil = Date.distantPast
 var lastSkip = Date.distantPast
 var isReadingSpotify = false
+var readSongUntil = Date.distantPast
 
 // One queue, so commands arrive in order and a slow answer never blocks the keys.
 let spotifyQueue = DispatchQueue(label: "spotify")
 
 // MARK: - Talking to Spotify (only on spotifyQueue)
 
+// Kept while Spotify runs, because creating it is slower than all the commands together.
+var spotifyApp: (pid: pid_t, app: SBApplication)?
+
 func openSpotify() -> SBApplication? {
-    let id = "com.spotify.client"
     // Sending a command to a closed app would launch it.
-    if NSRunningApplication.runningApplications(withBundleIdentifier: id).isEmpty { return nil }
-    let app = SBApplication(bundleIdentifier: id)
-    app?.timeout = 120 // in ticks, so 2 seconds
+    let running = NSRunningApplication.runningApplications(withBundleIdentifier: "com.spotify.client").first
+    guard let pid = running?.processIdentifier else { return nil }
+    if let spotifyApp, spotifyApp.pid == pid { return spotifyApp.app }
+    guard let app = SBApplication(processIdentifier: pid) else { return nil }
+    app.timeout = 120 // in ticks, so 2 seconds
+    spotifyApp = (pid, app)
     return app
 }
 
-func readSpotify() -> SpotifyStatus {
+// Reads only the volume and position when the song is known.
+func readSpotify(knownSong: SpotifyState?) -> SpotifyStatus {
     guard let app = openSpotify() else { return .closed }
     let volume = app.value(forKey: "soundVolume") as? Int
     if app.lastError() != nil { return .noAccess }
+    if var state = knownSong {
+        state.volume = volume ?? 0
+        state.position = Int(app.value(forKey: "playerPosition") as? Double ?? 0)
+        return .open(state)
+    }
 
     let playing: UInt32 = 0x6B50_5350 // 'kPSP' in Spotify's scripting dictionary
     let track = app.value(forKey: "currentTrack") as? SBObject
@@ -63,8 +75,10 @@ func refreshSpotify() {
     let isVisible = visibleKeys.values.contains { $0 == spotifyTrackAction || $0 == spotifyVolumeAction }
     if isReadingSpotify || !isVisible { return }
     isReadingSpotify = true
+    var knownSong: SpotifyState?
+    if case .open(let state) = spotifyStatus, Date() > readSongUntil { knownSong = state }
     spotifyQueue.async {
-        let status = readSpotify()
+        let status = readSpotify(knownSong: knownSong)
         DispatchQueue.main.async {
             isReadingSpotify = false
             showSpotify(status)
@@ -83,17 +97,24 @@ func showSpotify(_ newStatus: SpotifyStatus) {
         spotifyVolume = state.volume
     }
     if status == spotifyStatus { return }
+    var isSameVolume = false
+    if case .open(let old) = spotifyStatus, case .open(let new) = status { isSameVolume = old.volume == new.volume }
     spotifyStatus = status
-    for (key, action) in visibleKeys where action == spotifyTrackAction || action == spotifyVolumeAction {
-        showState(on: key, action: action)
-    }
+    redraw(spotifyTrackAction)
+    if !isSameVolume { redraw(spotifyVolumeAction) }
+}
+
+// Reads the song again for a few seconds, in case Spotify announces it before it answers with it.
+func spotifyChanged() {
+    readSongUntil = Date().addingTimeInterval(3)
+    refreshSpotify()
 }
 
 // Spotify announces every song change, play and pause.
 func watchSpotify() {
     DistributedNotificationCenter.default().addObserver(
         forName: Notification.Name("com.spotify.client.PlaybackStateChanged"), object: nil, queue: .main
-    ) { _ in refreshSpotify() }
+    ) { _ in spotifyChanged() }
 }
 
 // MARK: - Dials

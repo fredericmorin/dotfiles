@@ -21,6 +21,19 @@ func readUInt32s(
     return Array(values.prefix(Int(size) / MemoryLayout<UInt32>.size))
 }
 
+// One call to coreaudiod instead of the two that a list needs. This runs for every audio process, twice a second.
+func readUInt32(
+    _ object: AudioObjectID,
+    _ selector: AudioObjectPropertySelector,
+    scope: AudioObjectPropertyScope = kAudioObjectPropertyScopeGlobal
+) -> UInt32? {
+    var address = AudioObjectPropertyAddress(mSelector: selector, mScope: scope, mElement: kAudioObjectPropertyElementMain)
+    var value: UInt32 = 0
+    var size = UInt32(MemoryLayout<UInt32>.size)
+    guard AudioObjectGetPropertyData(object, &address, 0, nil, &size, &value) == noErr else { return nil }
+    return value
+}
+
 func bundleID(of process: AudioObjectID) -> String? {
     var address = AudioObjectPropertyAddress(
         mSelector: kAudioProcessPropertyBundleID,
@@ -36,17 +49,26 @@ func bundleID(of process: AudioObjectID) -> String? {
 // "Hey Siri" detection, which has input running while other apps play sound.
 let siriListener = "com.apple.CoreSpeech"
 
+func isAnyMicRunning() -> Bool {
+    readUInt32s(AudioObjectID(kAudioObjectSystemObject), kAudioHardwarePropertyDevices).contains {
+        readUInt32($0, kAudioDevicePropertyDeviceIsRunningSomewhere) == 1
+            && !readUInt32s($0, kAudioDevicePropertyStreams, scope: kAudioObjectPropertyScopeInput).isEmpty
+    }
+}
+
 // Asks per process, not per device: a headset playing sound also counts as a "running" device.
+// Polled, because listeners on audio processes miss changes.
 func recordingProcesses() -> [AudioObjectID] {
+    if !isAnyMicRunning() { return [] } // asking every process is expensive
     let processes = readUInt32s(AudioObjectID(kAudioObjectSystemObject), kAudioHardwarePropertyProcessObjectList)
     return processes.filter {
-        readUInt32s($0, kAudioProcessPropertyIsRunningInput).first == 1 && bundleID(of: $0) != siriListener
+        readUInt32($0, kAudioProcessPropertyIsRunningInput) == 1 && bundleID(of: $0) != siriListener
     }
 }
 
 // Returns nil for processes that are not part of an app, such as system services.
 func appPath(of process: AudioObjectID) -> String? {
-    guard let pid = readUInt32s(process, kAudioProcessPropertyPID).first else { return nil }
+    guard let pid = readUInt32(process, kAudioProcessPropertyPID) else { return nil }
     var buffer = [CChar](repeating: 0, count: 4 * Int(MAXPATHLEN))
     guard proc_pidpath(Int32(pid), &buffer, UInt32(buffer.count)) > 0 else { return nil }
     let path = String(cString: buffer)
@@ -65,8 +87,8 @@ func updatedApps(_ previous: [String], for processes: [AudioObjectID]) -> [Strin
 
 func isMicMuted() -> Bool {
     let system = AudioObjectID(kAudioObjectSystemObject)
-    guard let mic = readUInt32s(system, kAudioHardwarePropertyDefaultInputDevice).first else { return false }
-    return readUInt32s(mic, kAudioDevicePropertyMute, scope: kAudioObjectPropertyScopeInput).first == 1
+    guard let mic = readUInt32(system, kAudioHardwarePropertyDefaultInputDevice) else { return false }
+    return readUInt32(mic, kAudioDevicePropertyMute, scope: kAudioObjectPropertyScopeInput) == 1
 }
 
 // Sets every input, not just the default one: an app can be set to use a different mic.
@@ -268,9 +290,35 @@ func countStatuses(_ terminals: [HerdrList.Terminal], into counts: inout [String
     }
 }
 
+func isHerdrOpen() -> Bool {
+    !NSRunningApplication.runningApplications(withBundleIdentifier: "dev.herdr.app").isEmpty
+}
+
+// "hc events" prints a line when any agent changes, or is looked at, and costs nothing in between.
+// It only says when to ask "herdr-app ls" again, because its own statuses are not the ones shown.
+func watchAgents() {
+    let process = Process()
+    let output = Pipe()
+    process.executableURL = URL(fileURLWithPath: NSHomeDirectory() + "/.local/bin/hc")
+    process.arguments = ["events", "--json"]
+    process.standardOutput = output
+    process.standardError = FileHandle.nullDevice
+    output.fileHandleForReading.readabilityHandler = { handle in
+        let data = handle.availableData
+        if data.isEmpty { handle.readabilityHandler = nil } // it ended
+        let lines = String(decoding: data, as: UTF8.self).split(separator: "\n")
+        let hasNews = lines.contains { !$0.contains("\"method\":\"heartbeat\"") }
+        DispatchQueue.main.async {
+            if hasNews { agentsChanged = true }
+            if data.isEmpty { isWatchingAgents = false }
+        }
+    }
+    isWatchingAgents = (try? process.run()) != nil
+}
+
 // Returns nil when Herdr is closed or does not answer. Blocks, so never call it on the main thread.
 func readAgentCounts() -> [String: Int]? {
-    if NSRunningApplication.runningApplications(withBundleIdentifier: "dev.herdr.app").isEmpty { return nil }
+    if !isHerdrOpen() { return nil }
     let process = Process()
     let output = Pipe()
     process.executableURL = URL(fileURLWithPath: NSHomeDirectory() + "/.local/bin/herdr-app")
@@ -363,6 +411,10 @@ var usageImage: String?
 var agentCounts: [String: Int]?
 var agentImage = drawAgentCounts(nil)
 var isReadingAgents = false
+var isWatchingAgents = false
+var agentsChanged = true
+var lastAgentWatch = Date.distantPast
+var lastAgentRead = Date.distantPast
 let discord = DiscordClient()
 
 func send(_ message: [String: Any]) {
@@ -450,6 +502,15 @@ func refreshUsage() {
 
 func refreshAgents() {
     if isReadingAgents || !visibleKeys.values.contains(herdrAction) { return }
+    if !isWatchingAgents && Date().timeIntervalSince(lastAgentWatch) > 30 {
+        lastAgentWatch = Date()
+        watchAgents()
+    }
+    // Every 30 seconds in any case, should an event ever be missing.
+    let isCurrent = isWatchingAgents && !agentsChanged && agentCounts != nil && Date().timeIntervalSince(lastAgentRead) < 30
+    if isCurrent && isHerdrOpen() { return }
+    agentsChanged = false
+    lastAgentRead = Date()
     isReadingAgents = true
     DispatchQueue.global().async {
         let counts = readAgentCounts()
@@ -489,7 +550,7 @@ func handle(_ text: String) {
             followsScreen = settings?["auto"] as? Bool ?? true
         }
         showState(on: key, action: action)
-        refreshSpotify()
+        spotifyChanged()
         if action == brightnessAction { refreshBrightness() }
     } else if event == "willDisappear" {
         visibleKeys[key] = nil
@@ -543,10 +604,10 @@ watchSpotify()
 let timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { _ in
     refresh()
     refreshOutputVolume()
-    refreshUsage()
     followScreen()
 }
 let appTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in
+    refreshUsage()
     refreshAgents()
     refreshSlack()
     if visibleKeys.values.contains(discordAction) { discord.update() }

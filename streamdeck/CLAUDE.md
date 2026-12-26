@@ -52,8 +52,8 @@ Afterwards run `./layout.py save`. IDs differ per Mac, so look them up instead o
 - Herdr: use `herdr-app ls`. `hc ls` keeps saying "done" for agents I already looked at.
 - Spotify: AppleScript commands plus its `PlaybackStateChanged` notification. No account needed.
 - Slack: only the Dock badge is available (number = DMs, mentions, keywords; dot = other unread).
-  Read it with `lsappinfo info -long`; `-only StatusLabel` leaves it out. There is no official way
-  to get to-dos or unread counts.
+  The plugin reads it with the same undocumented call as `lsappinfo info -long`, which is the way to
+  check it (`-only StatusLabel` leaves it out). There is no official way to get to-dos or unread counts.
 - Discord: local RPC with the `rpc` scope, which works because I own the app. `rpc.voice.read`
   fails with `invalid_scope`. Secret and login are in the Keychain (`streamdeck-discord*`).
 - AUTO brightness (K2) follows the built-in screen in nits, read from `IOMFBBrightnessLevel` / 65536
@@ -62,6 +62,17 @@ Afterwards run `./layout.py save`. IDs differ per Mac, so look them up instead o
 - Plugins can't set the device's brightness, so K2 calls the app's own MCP server, which has to be on
   (Preferences > AI > HTTP server). Elgato's Multi Action could do it too, but always flashes a green
   check mark. Plugins can't change pages of my profile either.
+
+## How updates work, and what they cost
+
+The timers are at the end of `main.swift`. Costs are in other apps too, so measure those as well.
+
+- Mic: each process asked costs `coreaudiod` time, so all of them are asked only while an input device
+  is running. "Hey Siri" doesn't count as running. Listeners on audio processes miss changes: keep polling.
+- Spotify: every second only volume and position. Title, artist and play state are read for 3 seconds
+  after an announcement. Creating an `SBApplication` takes 10 ms, so it is kept while Spotify runs.
+- Herdr: `hc events` only says when to run `herdr-app ls` again, plus every 30 seconds in any case.
+  Without `hc events`, it runs every 2 seconds.
 
 ## How I like to work on this
 

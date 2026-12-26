@@ -13,7 +13,7 @@ var outputVolume: OutputVolume?
 var keepOutputVolumeUntil = Date.distantPast
 
 func defaultOutput() -> AudioObjectID {
-    readUInt32s(AudioObjectID(kAudioObjectSystemObject), kAudioHardwarePropertyDefaultOutputDevice).first ?? 0
+    readUInt32(AudioObjectID(kAudioObjectSystemObject), kAudioHardwarePropertyDefaultOutputDevice) ?? 0
 }
 
 func outputAddress(_ selector: AudioObjectPropertySelector) -> AudioObjectPropertyAddress {
@@ -28,7 +28,7 @@ func readOutputVolume() -> OutputVolume? {
     var volume: Float32 = 0
     var size = UInt32(MemoryLayout<Float32>.size)
     guard AudioObjectGetPropertyData(device, &address, 0, nil, &size, &volume) == noErr else { return nil }
-    let muted = readUInt32s(device, kAudioDevicePropertyMute, scope: kAudioObjectPropertyScopeOutput).first == 1
+    let muted = readUInt32(device, kAudioDevicePropertyMute, scope: kAudioObjectPropertyScopeOutput) == 1
     return OutputVolume(percent: Int((volume * 100).rounded()), isMuted: muted)
 }
 
