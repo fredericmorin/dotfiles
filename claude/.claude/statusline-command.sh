@@ -49,8 +49,34 @@ eval "$(jq -r '
     @sh "cost=\(.cost.total_cost_usd // 0 | . * 100 | round
                  | "\(. / 100 | floor).\(. % 100 | tostring | if length < 2 then "0" + . else . end)")",
     @sh "h5_pct=\($h5p)", @sh "h5_eta=\($h5e)",
-    @sh "d7_pct=\($d7p)", @sh "d7_eta=\($d7e)"
+    @sh "d7_pct=\($d7p)", @sh "d7_eta=\($d7e)",
+    @sh "h5_reset=\(.rate_limits.five_hour.resets_at // 0 | floor)",
+    @sh "d7_reset=\(.rate_limits.seven_day.resets_at // 0 | floor)"
 ')"
+
+# --- share rate limits with the Stream Deck ----------------------------------
+# Written as "<5h reset> <5h pct> <7d reset> <7d pct>". Each session only knows the
+# limits from its own last API response, so idle ones are behind: keep the later
+# reset, else the higher percentage (usage only grows within a window).
+newest_window() {  # reset, pct, saved reset, saved pct -> sets $window
+  if [ "$2" -lt 0 ] || [ "$1" -lt $(($3 - 60)) ] \
+     || { [ "$1" -le $(($3 + 60)) ] && [ "$2" -le "$4" ]; }; then
+    window="$3 $4"
+  else
+    window="$1 $2"
+  fi
+}
+if [ "$h5_pct" -ge 0 ] || [ "$d7_pct" -ge 0 ]; then
+  limits_file="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/usage-limits"
+  saved=""
+  [ -f "$limits_file" ] && read -r saved < "$limits_file"
+  # shellcheck disable=SC2086 # split into the four numbers
+  set -- $saved
+  s5r=${1:-0} s5p=${2:-0} s7r=${3:-0} s7p=${4:-0}
+  newest_window "$h5_reset" "$h5_pct" "$s5r" "$s5p"; limits="$window"
+  newest_window "$d7_reset" "$d7_pct" "$s7r" "$s7p"; limits="$limits $window"
+  [ "$limits" != "$saved" ] && { printf '%s\n' "$limits" > "$limits_file"; } 2>/dev/null
+fi
 
 # Session new tokens: input + cache writes + output over every API call of
 # the main transcript and its subagents. Cache reads are left out: they re-count

@@ -1,0 +1,207 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "in.fmor.deck",
+  "Name": "Fred's Deck",
+  "Description": "Microphone status and mute, brightness, volumes, Claude usage limits, Herdr agents, Spotify, Slack, and Discord.",
+  "Author": "Fred",
+  "Version": "1.1.0.0",
+  "SDKVersion": 2,
+  "Icon": "images/plugin",
+  "Category": "Fred's Deck",
+  "CategoryIcon": "images/action",
+  "CodePath": "deck",
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "14.4"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "6.9"
+  },
+  "Actions": [
+    {
+      "UUID": "in.fmor.deck.mic-status",
+      "Name": "Mic In Use",
+      "Tooltip": "Red when an app is using the microphone",
+      "Icon": "images/action",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Name": "Mic idle",
+          "Image": "images/idle"
+        },
+        {
+          "Name": "Mic in use",
+          "Image": "images/active"
+        }
+      ]
+    },
+    {
+      "UUID": "in.fmor.deck.mic-mute",
+      "Name": "Mute Mic",
+      "Tooltip": "Mutes the microphone for all apps",
+      "Icon": "images/action",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Name": "Unmuted",
+          "Image": "images/unmuted"
+        },
+        {
+          "Name": "Muted",
+          "Image": "images/muted"
+        }
+      ]
+    },
+    {
+      "UUID": "in.fmor.deck.claude-usage",
+      "Name": "Claude Usage",
+      "Tooltip": "Claude 5-hour and weekly limits. Press to switch.",
+      "Icon": "images/usage-action",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "images/usage"
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/canvas.json",
+        "TriggerDescription": {
+          "Push": "Switch limit",
+          "Touch": "Switch limit"
+        }
+      }
+    },
+    {
+      "UUID": "in.fmor.deck.herdr",
+      "Name": "Herdr Agents",
+      "Tooltip": "Counts of blocked, done, working and idle agents. Press to open Herdr.",
+      "Icon": "images/herdr-action",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/herdr-action"
+        }
+      ]
+    },
+    {
+      "UUID": "in.fmor.deck.spotify-track",
+      "Name": "Spotify Song",
+      "Tooltip": "Shows the current song. Turn to skip, press to play or pause.",
+      "Icon": "images/spotify-action",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "layouts/canvas.json",
+        "TriggerDescription": {
+          "Rotate": "Previous / next song",
+          "Push": "Play / pause",
+          "Touch": "Play / pause"
+        }
+      },
+      "States": [
+        {
+          "Image": "images/spotify-action"
+        }
+      ]
+    },
+    {
+      "UUID": "in.fmor.deck.spotify-volume",
+      "Name": "Spotify Volume",
+      "Tooltip": "Volume of the Spotify app.",
+      "Icon": "images/spotify-action",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "layouts/canvas.json",
+        "TriggerDescription": {
+          "Rotate": "Change volume",
+          "Push": "Mute",
+          "Touch": "Mute"
+        }
+      },
+      "States": [
+        {
+          "Image": "images/spotify-action"
+        }
+      ]
+    },
+    {
+      "UUID": "in.fmor.deck.system-volume",
+      "Name": "System Volume",
+      "Tooltip": "Volume of the current sound output.",
+      "Icon": "images/volume-action",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "layouts/canvas.json",
+        "TriggerDescription": {
+          "Rotate": "Change volume",
+          "Push": "Mute",
+          "Touch": "Mute"
+        }
+      },
+      "States": [
+        {
+          "Image": "images/volume-action"
+        }
+      ]
+    },
+    {
+      "UUID": "in.fmor.deck.slack",
+      "Name": "Slack",
+      "Tooltip": "Mentions and unread activity. Press to open Slack.",
+      "Icon": "images/slack-action",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/slack-action"
+        }
+      ]
+    },
+    {
+      "UUID": "in.fmor.deck.discord",
+      "Name": "Discord Room",
+      "Tooltip": "The voice room you are in. Press to open Discord.",
+      "Icon": "images/discord-action",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/discord-action"
+        }
+      ]
+    },
+    {
+      "UUID": "in.fmor.deck.brightness",
+      "Name": "Brightness",
+      "Tooltip": "Brightness of the Stream Deck: 25, 50 or 100%.",
+      "Icon": "images/brightness-action",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/brightness-action"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "Controllers": [
+    {
+      "Actions": null,
+      "Type": "Keypad"
+    },
+    {
+      "Actions": null,
+      "Background": "Images/GQO1CDOSLP48FFISMA1PMG1I80Z.png",
+      "Type": "Encoder"
+    }
+  ],
+  "Icon": "",
+  "Name": ""
+}

@@ -1,0 +1,221 @@
+{
+  "Controllers": [
+    {
+      "Actions": {
+        "0,0": {
+          "ActionID": "a1307855-17e0-4413-bf34-ff8313466456",
+          "GenerationID": "b1dd0a3b-8207-49f3-add5-36fabd62cb28",
+          "LinkedTitle": true,
+          "Name": "Claude Usage",
+          "Plugin": {
+            "Name": "Fred's Deck",
+            "UUID": "in.fmor.deck",
+            "Version": "1.0.0.0"
+          },
+          "Resources": null,
+          "Settings": {},
+          "State": 0,
+          "States": [
+            {}
+          ],
+          "UUID": "in.fmor.deck.claude-usage"
+        },
+        "1,0": {
+          "ActionID": "575b4321-3125-4789-b043-fd97ba00fc03",
+          "GenerationID": "b1dd0a3b-8207-49f3-add5-36fabd62cb28",
+          "LinkedTitle": true,
+          "Name": "System Volume",
+          "Plugin": {
+            "Name": "Fred's Deck",
+            "UUID": "in.fmor.deck",
+            "Version": "1.0.0.0"
+          },
+          "Resources": null,
+          "Settings": {},
+          "State": 0,
+          "States": [
+            {}
+          ],
+          "UUID": "in.fmor.deck.system-volume"
+        },
+        "2,0": {
+          "ActionID": "c8f5b2f3-6fbe-46f1-801f-2d2db18eb4ab",
+          "GenerationID": "b1dd0a3b-8207-49f3-add5-36fabd62cb28",
+          "LinkedTitle": true,
+          "Name": "Spotify Song",
+          "Plugin": {
+            "Name": "Fred's Deck",
+            "UUID": "in.fmor.deck",
+            "Version": "1.0.0.0"
+          },
+          "Resources": null,
+          "Settings": {},
+          "State": 0,
+          "States": [
+            {}
+          ],
+          "UUID": "in.fmor.deck.spotify-track"
+        },
+        "3,0": {
+          "ActionID": "1edc994a-5fd4-463e-b6b9-58f315360558",
+          "GenerationID": "b1dd0a3b-8207-49f3-add5-36fabd62cb28",
+          "LinkedTitle": true,
+          "Name": "Spotify Volume",
+          "Plugin": {
+            "Name": "Fred's Deck",
+            "UUID": "in.fmor.deck",
+            "Version": "1.0.0.0"
+          },
+          "Resources": null,
+          "Settings": {},
+          "State": 0,
+          "States": [
+            {}
+          ],
+          "UUID": "in.fmor.deck.spotify-volume"
+        }
+      },
+      "Background": "Images/81D4PMOO8T1KRFT3ELHRMD9EB0Z.png",
+      "Type": "Encoder"
+    },
+    {
+      "Actions": {
+        "0,0": {
+          "ActionID": "c8f766bd-520e-46f0-9189-8ad48ce583f3",
+          "GenerationID": "b1dd0a3b-8207-49f3-add5-36fabd62cb28",
+          "LinkedTitle": true,
+          "Name": "Mute Mic",
+          "Plugin": {
+            "Name": "Fred's Deck",
+            "UUID": "in.fmor.deck",
+            "Version": "1.1.0.0"
+          },
+          "Resources": null,
+          "Settings": {},
+          "State": 0,
+          "States": [
+            {},
+            {}
+          ],
+          "UUID": "in.fmor.deck.mic-mute"
+        },
+        "0,1": {
+          "ActionID": "6eaf2194-a50f-4150-a1ab-4dfefeba1500",
+          "GenerationID": "b1dd0a3b-8207-49f3-add5-36fabd62cb28",
+          "LinkedTitle": true,
+          "Name": "Herdr Agents",
+          "Plugin": {
+            "Name": "Fred's Deck",
+            "UUID": "in.fmor.deck",
+            "Version": "1.0.0.0"
+          },
+          "Resources": null,
+          "Settings": {},
+          "State": 0,
+          "States": [
+            {}
+          ],
+          "UUID": "in.fmor.deck.herdr"
+        },
+        "1,0": {
+          "ActionID": "81c01050-4057-4c41-a4cb-cdbb80b62f83",
+          "GenerationID": "1becf170-19b8-4361-ac85-46c179fef430",
+          "LinkedTitle": true,
+          "Name": "Brightness",
+          "Plugin": {
+            "Name": "Fred's Deck",
+            "UUID": "in.fmor.deck",
+            "Version": "1.1.0.0"
+          },
+          "Resources": null,
+          "Settings": {},
+          "State": 0,
+          "States": [
+            {}
+          ],
+          "UUID": "in.fmor.deck.brightness"
+        },
+        "1,1": {
+          "ActionID": "fb57da9a-6f16-4d5f-a9da-5d236ff5b58a",
+          "GenerationID": "b1dd0a3b-8207-49f3-add5-36fabd62cb28",
+          "LinkedTitle": true,
+          "Name": "Discord Room",
+          "Plugin": {
+            "Name": "Fred's Deck",
+            "UUID": "in.fmor.deck",
+            "Version": "1.0.0.0"
+          },
+          "Resources": null,
+          "Settings": {},
+          "State": 0,
+          "States": [
+            {}
+          ],
+          "UUID": "in.fmor.deck.discord"
+        },
+        "2,1": {
+          "ActionID": "671f746e-318c-449b-af5b-5a60a1404810",
+          "GenerationID": "b1dd0a3b-8207-49f3-add5-36fabd62cb28",
+          "LinkedTitle": true,
+          "Name": "Slack",
+          "Plugin": {
+            "Name": "Fred's Deck",
+            "UUID": "in.fmor.deck",
+            "Version": "1.0.0.0"
+          },
+          "Resources": null,
+          "Settings": {},
+          "State": 0,
+          "States": [
+            {}
+          ],
+          "UUID": "in.fmor.deck.slack"
+        },
+        "3,0": {
+          "ActionID": "1e63b15d-d0bc-4856-a946-e7d097df93af",
+          "GenerationID": "b1dd0a3b-8207-49f3-add5-36fabd62cb28",
+          "LinkedTitle": true,
+          "Name": "Mic In Use",
+          "Plugin": {
+            "Name": "Fred's Deck",
+            "UUID": "in.fmor.deck",
+            "Version": "1.1.0.0"
+          },
+          "Resources": null,
+          "Settings": {},
+          "State": 0,
+          "States": [
+            {},
+            {}
+          ],
+          "UUID": "in.fmor.deck.mic-status"
+        },
+        "3,1": {
+          "ActionID": "47daa9d2-1c8e-4b49-81d3-bac06fbd62db",
+          "GenerationID": "b1dd0a3b-8207-49f3-add5-36fabd62cb28",
+          "LinkedTitle": true,
+          "Name": "Open",
+          "Plugin": {
+            "Name": "Open",
+            "UUID": "com.elgato.streamdeck.system.open",
+            "Version": "1.0"
+          },
+          "Resources": null,
+          "Settings": {
+            "path": "\"/Applications/Spotify.app\""
+          },
+          "State": 0,
+          "States": [
+            {
+              "Image": "Images/LAW1WK4K851SF6B7QF62CN9BS4Z.png"
+            }
+          ],
+          "UUID": "com.elgato.streamdeck.system.open"
+        }
+      },
+      "Type": "Keypad"
+    }
+  ],
+  "Icon": "",
+  "Name": ""
+}

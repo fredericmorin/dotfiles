@@ -1,0 +1,16 @@
+{
+  "Device": {
+    "Model": "20GBD9901",
+    "UUID": ""
+  },
+  "Name": "Fred's Deck",
+  "Pages": {
+    "Current": "d3bf32c4-a71c-486b-957d-5b329300a7ff",
+    "Default": "b36b1754-a407-49a7-a711-abdba2e73ad5",
+    "Pages": [
+      "d3bf32c4-a71c-486b-957d-5b329300a7ff",
+      "d9309365-c038-420a-b101-0cdf3d863362"
+    ]
+  },
+  "Version": "3.0"
+}

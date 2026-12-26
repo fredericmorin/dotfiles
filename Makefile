@@ -50,6 +50,7 @@ $(eval $(call BREW_PACKAGE_TARGET,stats,/Applications/Stats.app))
 $(eval $(call BREW_PACKAGE_TARGET,caffeine,/Applications/Caffeine.app))
 $(eval $(call BREW_PACKAGE_TARGET,thaw@beta,/Applications/Thaw.app))
 $(eval $(call BREW_PACKAGE_TARGET,monitorcontrol,/Applications/MonitorControl.app))
+$(eval $(call BREW_PACKAGE_TARGET,elgato-stream-deck,/Applications/Elgato\ Stream\ Deck.app))
 # third-party tap: Homebrew only loads it once trusted
 BREW_TARGETS += /Applications/VocaMac.app
 /Applications/VocaMac.app:
@@ -74,6 +75,8 @@ $(eval $(call BREW_PACKAGE_TARGET,git))
 $(eval $(call BREW_PACKAGE_TARGET,git-gui))
 $(eval $(call BREW_PACKAGE_TARGET,shellcheck))
 $(eval $(call BREW_PACKAGE_TARGET,uv))
+# packs the Stream Deck plugin (npx)
+$(eval $(call BREW_PACKAGE_TARGET,node))
 $(eval $(call BREW_PACKAGE_TARGET,deja))
 $(eval $(call BREW_PACKAGE_TARGET,pyenv))
 $(eval $(call BREW_PACKAGE_TARGET,python@3.14,/opt/homebrew/bin/python3.14))
