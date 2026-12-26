@@ -1,6 +1,6 @@
 ---
 name: linear-ticket
-description: Keep a Linear issue's status in step with the work (In Progress, In Review, Done) through a Linear MCP server. Use when the first message has a "Linear ticket: issue <ID>, team <key>" line (the Herdr Board's Start), or when the user asks to move or update a Linear issue.
+description: "Keep a Linear issue's status in step with the work (In Progress, In Review, Done) through a Linear MCP server. Use when the first message has a \"Linear ticket: issue <ID>, team <key>\" line (the Herdr Board's Start), or when the user asks to move or update a Linear issue."
 ---
 
 # Keep the Linear issue updated

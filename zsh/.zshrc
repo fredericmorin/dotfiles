@@ -36,6 +36,7 @@ alias fix-cmd-space='killall "Siri AI"'
 # workflow
 export DOCKER_SCOUT_DISABLE=true
 export DOCKER_SCOUT_DISABLE_RECOMMENDATIONS=true
+export PI_OFFLINE=1  # pi: no startup calls to pi.dev
 alias grep='grep --color=auto'
 alias l='ls -la --color'
 alias tailscale='/Applications/Tailscale.app/Contents/MacOS/Tailscale'

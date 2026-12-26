@@ -1,6 +1,6 @@
 ---
 name: vikunja-ticket
-description: Keep a Vikunja ticket's kanban card in step with the work (Doing, Review, Done) through the vikunja MCP server. Use when the first message has a "Vikunja ticket: task <id>, project <id>, kanban view <id>" line (the Herdr Board's Start), or when the user asks to move or update a Vikunja ticket.
+description: "Keep a Vikunja ticket's kanban card in step with the work (Doing, Review, Done) through the vikunja MCP server. Use when the first message has a \"Vikunja ticket: task <id>, project <id>, kanban view <id>\" line (the Herdr Board's Start), or when the user asks to move or update a Vikunja ticket."
 ---
 
 # Keep the Vikunja card updated

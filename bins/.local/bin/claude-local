@@ -1,0 +1,9 @@
+#!/bin/sh
+# Claude Code on the home LLM. Calls the real binary: brain's bin/claude shim would add the 1Password token.
+unset OP_SERVICE_ACCOUNT_TOKEN ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN
+export CLAUDE_CODE_MAX_CONTEXT_TOKENS=200000
+for claude in /opt/homebrew/bin/claude "$HOME/.local/bin/claude"; do
+  [ -x "$claude" ] && exec "$claude" --settings "$HOME/.claude/settings.claude-local.json" "$@"
+done
+echo "claude-local: claude not found" >&2
+exit 127

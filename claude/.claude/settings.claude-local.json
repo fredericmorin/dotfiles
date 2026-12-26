@@ -1,0 +1,24 @@
+{
+  "apiKeyHelper": "if [ -x /usr/bin/security ]; then security find-generic-password -a \"$USER\" -s llm-router-laptop -w; else cat \"$HOME/.config/llm-router/laptop-key\"; fi",
+  "model": "qwen3.8-flash-next",
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://llm.endor.one",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "qwen3.8-flash-next",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "qwen3.8-flash-next",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "qwen3.8-flash-next",
+    "ANTHROPIC_DEFAULT_FABLE_MODEL": "qwen3.8-flash-next",
+    "CLAUDE_CODE_EFFORT_LEVEL": "medium",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  },
+  "permissions": {
+    "defaultMode": "default",
+    "disableAutoMode": "disable",
+    "deny": ["WebFetch", "WebSearch", "Bash(op *)", "Bash(security *)"]
+  },
+  "disableClaudeAiConnectors": true,
+  "deniedMcpServers": [
+    { "serverName": "linear" },
+    { "serverName": "plugin:claude-platform:docs" }
+  ],
+  "autoMemoryEnabled": false
+}
