@@ -88,11 +88,11 @@
           "Plugin": {
             "Name": "Fred's Deck",
             "UUID": "in.fmor.deck",
-            "Version": "1.1.0.0"
+            "Version": "1.2.0.0"
           },
           "Resources": null,
           "Settings": {},
-          "State": 0,
+          "State": 1,
           "States": [
             {},
             {}
@@ -179,7 +179,7 @@
           "Plugin": {
             "Name": "Fred's Deck",
             "UUID": "in.fmor.deck",
-            "Version": "1.1.0.0"
+            "Version": "1.2.0.0"
           },
           "Resources": null,
           "Settings": {},

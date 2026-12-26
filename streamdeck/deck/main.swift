@@ -484,6 +484,10 @@ func handle(_ text: String) {
 
     if event == "willAppear" {
         visibleKeys[key] = action
+        if action == brightnessAction {
+            let settings = (message["payload"] as? [String: Any])?["settings"] as? [String: Any]
+            followsScreen = settings?["auto"] as? Bool ?? true
+        }
         showState(on: key, action: action)
         refreshSpotify()
         if action == brightnessAction { refreshBrightness() }
@@ -540,6 +544,7 @@ let timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { _ in
     refresh()
     refreshOutputVolume()
     refreshUsage()
+    followScreen()
 }
 let appTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in
     refreshAgents()

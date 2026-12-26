@@ -4,7 +4,7 @@
   "Name": "Fred's Deck",
   "Description": "Microphone status and mute, brightness, volumes, Claude usage limits, Herdr agents, Spotify, Slack, and Discord.",
   "Author": "Fred",
-  "Version": "1.1.0.0",
+  "Version": "1.2.0.0",
   "SDKVersion": 2,
   "Icon": "images/plugin",
   "Category": "Fred's Deck",
@@ -192,7 +192,7 @@
     {
       "UUID": "in.fmor.deck.brightness",
       "Name": "Brightness",
-      "Tooltip": "Brightness of the Stream Deck: 25, 50 or 100%.",
+      "Tooltip": "Brightness of the Stream Deck: like the laptop's screen (AUTO), or 25, 50 or 100%.",
       "Icon": "images/brightness-action",
       "Controllers": [
         "Keypad"

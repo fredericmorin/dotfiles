@@ -1,9 +1,17 @@
 import AppKit
+import IOKit
 
 let brightnessAction = "in.fmor.deck.brightness"
 let brightnessLevels = [25, 50, 100]
 
+// Screen brightness in nits and the Stream Deck level that looks the same, matched by eye.
+let brightnessCurve: [(nits: Double, level: Double)] = [(0, 0), (61, 25), (242, 50), (480, 100)]
+let lowestAutoLevel = 10 // below this, the keys are hard to read
+
 var brightness: Int? // nil until the Stream Deck app has told us
+var followsScreen = false // "AUTO", saved in the key's settings
+var isFollowing = false
+var lastFollow = Date.distantPast
 var isReadingBrightness = false
 let serverQueue = DispatchQueue(label: "stream-deck-server")
 let server = StreamDeckServer()
@@ -102,21 +110,69 @@ func refreshBrightness() {
     }
 }
 
-func changeBrightness(from key: String) {
+func setBrightness(_ level: Int, completion: @escaping (Bool) -> Void) {
     serverQueue.async {
-        var next: Int?
-        if let device = readDevice() {
-            let level = brightnessLevels.first { $0 > device.brightness } ?? brightnessLevels[0]
-            if server.call("device_set_settings", ["device_id": device.id, "brightness": level]) != nil { next = level }
-        }
+        let device = readDevice()
+        let isSet = device.map { server.call("device_set_settings", ["device_id": $0.id, "brightness": level]) != nil } ?? false
         DispatchQueue.main.async {
-            if let next {
-                showBrightness(next)
-            } else {
-                send(["event": "showAlert", "context": key])
-            }
+            if isSet { showBrightness(level) }
+            completion(isSet)
         }
     }
+}
+
+// AUTO, 25, 50, 100, and back to AUTO.
+func changeBrightness(from key: String) {
+    let next = followsScreen ? brightnessLevels[0] : brightnessLevels.first { $0 > (brightness ?? 0) }
+    setFollowsScreen(next == nil, key: key)
+    guard let next else { return followScreen() }
+    setBrightness(next) { isSet in
+        if !isSet { send(["event": "showAlert", "context": key]) }
+    }
+}
+
+// MARK: - Following the laptop's screen
+
+func setFollowsScreen(_ follows: Bool, key: String) {
+    followsScreen = follows
+    lastFollow = .distantPast
+    send(["event": "setSettings", "context": key, "payload": ["auto": follows]])
+    redraw(brightnessAction)
+}
+
+// Undocumented, but it is the real light output, unlike the brightness slider.
+// Nil when the lid is closed or the screen is off.
+func screenNits() -> Double? {
+    var iterator: io_iterator_t = 0
+    guard IOServiceGetMatchingServices(kIOMainPortDefault, IOServiceMatching("IOMobileFramebuffer"), &iterator) == KERN_SUCCESS else { return nil }
+    defer { IOObjectRelease(iterator) }
+    while case let screen = IOIteratorNext(iterator), screen != 0 {
+        defer { IOObjectRelease(screen) }
+        func property(_ name: String) -> Any? {
+            IORegistryEntryCreateCFProperty(screen, name as CFString, nil, 0)?.takeRetainedValue()
+        }
+        if property("external") as? Bool == true { continue }
+        if let level = property("IOMFBBrightnessLevel") as? Double, level > 0 { return level / 65536 }
+    }
+    return nil
+}
+
+func autoLevel(nits: Double) -> Int {
+    for (low, high) in zip(brightnessCurve, brightnessCurve.dropFirst()) where nits <= high.nits {
+        let level = low.level + (high.level - low.level) * (nits - low.nits) / (high.nits - low.nits)
+        return max(lowestAutoLevel, Int(level.rounded()))
+    }
+    return 100
+}
+
+// Called twice a second. Skips tiny changes, and changes at most once a second.
+func followScreen() {
+    if !followsScreen || isFollowing || Date().timeIntervalSince(lastFollow) < 1 { return }
+    guard let level = screenNits().map(autoLevel) else { return }
+    if let brightness, abs(level - brightness) < 3 { return }
+    isFollowing = true
+    lastFollow = Date()
+    setBrightness(level) { _ in isFollowing = false }
 }
 
 func drawBrightness(_ brightness: Int?) -> String {
@@ -126,13 +182,20 @@ func drawBrightness(_ brightness: Int?) -> String {
 
         let level = CGFloat(brightness ?? 0) / 100
         let color = NSColor(white: 0.35 + 0.65 * level, alpha: 1)
+        let sunY: CGFloat = followsScreen ? 105 : 87
         let sun = NSImage(systemSymbolName: level <= 0.25 ? "sun.min.fill" : "sun.max.fill", accessibilityDescription: nil)?
-            .withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 36 + 18 * level, weight: .bold)
+            .withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: (36 + 18 * level) * (followsScreen ? 0.75 : 1), weight: .bold)
                 .applying(NSImage.SymbolConfiguration(paletteColors: [color])))
         if let sun {
-            let origin = NSPoint(x: 72 - sun.size.width / 2, y: 87 - sun.size.height / 2)
+            let origin = NSPoint(x: 72 - sun.size.width / 2, y: sunY - sun.size.height / 2)
             sun.draw(at: origin, from: .zero, operation: .sourceOver, fraction: 1)
         }
-        drawCentered(brightness.map { "\($0)%" } ?? "-", x: 72, y: 22, size: 28, weight: .bold, color: color)
+        let percent = brightness.map { "\($0)%" } ?? "-"
+        if followsScreen {
+            drawCentered("AUTO", x: 72, y: 56, size: 28, weight: .bold, color: .white)
+            drawCentered(percent, x: 72, y: 23, size: 22, weight: .semibold, color: NSColor(white: 0.62, alpha: 1))
+        } else {
+            drawCentered(percent, x: 72, y: 22, size: 28, weight: .bold, color: color)
+        }
     }
 }

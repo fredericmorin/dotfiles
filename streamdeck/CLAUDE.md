@@ -17,7 +17,7 @@ Setup for a new Mac is in `README.md`.
 Keys are K1-K8 and dials D1-D4, left to right. T1-T4 is the touch strip above each dial.
 In the MCP tools, columns and rows start at 0, so K5 is col 0, row 1.
 
-| K1 mute mic | K2 brightness 25/50/100% | K3 empty | K4 mic in use, by which apps |
+| K1 mute mic | K2 brightness AUTO/25/50/100% | K3 empty | K4 mic in use, by which apps |
 |---|---|---|---|
 | K5 Herdr agent counts | K6 Discord room | K7 Slack unread | K8 open Spotify |
 | D1 Claude 5h / weekly limits | D2 system volume | D3 Spotify song | D4 Spotify volume |
@@ -56,6 +56,9 @@ Afterwards run `./layout.py save`. IDs differ per Mac, so look them up instead o
   to get to-dos or unread counts.
 - Discord: local RPC with the `rpc` scope, which works because I own the app. `rpc.voice.read`
   fails with `invalid_scope`. Secret and login are in the Keychain (`streamdeck-discord*`).
+- AUTO brightness (K2) follows the built-in screen in nits, read from `IOMFBBrightnessLevel` / 65536
+  (undocumented). Elgato publishes no nits, so I matched the deck to the screen by eye: 25% = 61,
+  50% = 242, 100% = 480 nits (`brightnessCurve`). My Mac was at or near its maximum at 480.
 - Plugins can't set the device's brightness, so K2 calls the app's own MCP server, which has to be on
   (Preferences > AI > HTTP server). Elgato's Multi Action could do it too, but always flashes a green
   check mark. Plugins can't change pages of my profile either.
