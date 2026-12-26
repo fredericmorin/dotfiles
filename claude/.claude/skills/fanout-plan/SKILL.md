@@ -1,6 +1,6 @@
 ---
 name: fanout-plan
-description: Use when writing a fan-out plan: the work splits into several independently-shippable units — sequential steps (blocking milestones such as an MR merged and deployed, a script run, a migration applied; not MRs), each either one unit or a group of parts that can be worked in parallel — of three kinds (code: a branch and MR; command: something a developer runs by hand; wait: a read-only check). Writes the plan plus one sidecar prompt file per code unit, each ready to paste into a separate Claude session on its own branch, and the exact command for each unit run by hand
+description: "Use when writing a fan-out plan: the work splits into several independently-shippable units — sequential steps (blocking milestones such as an MR merged and deployed, a script run, a migration applied; not MRs), each either one unit or a group of parts that can be worked in parallel — of three kinds (code: a branch and MR; command: something a developer runs by hand; wait: a read-only check). Writes the plan plus one sidecar prompt file per code unit, each ready to paste into a separate Claude session on its own branch, and the exact command for each unit run by hand"
 ---
 
 # Fan-out plans with sidecar session prompts
